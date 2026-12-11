@@ -1,1635 +1,359 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Ton Master en 90 secondes — ESIG Global Success</title>
-<link rel="icon" href="logo_esig.jpg">
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ton master en 90 secondes · ESIG Global Success</title>
+<meta name="description" content="Joue 90 secondes et découvre le master ESIG Global Success qui te correspond. Rentrée le 14 décembre 2026, inscriptions ouvertes.">
+<meta property="og:title" content="Ton master en 90 secondes · ESIG Global Success"><meta property="og:description" content="6 questions, 90 secondes : trouve le master fait pour toi."><meta property="og:type" content="website"><meta name="theme-color" content="#0A1B55">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b1019; --bg2:#111826; --card:#162036; --card2:#1d2942;
-    --txt:#f5f7ff; --mut:#a3b0d0; --acc:#f59e0b; --acc2:#3b82f6;
-    --ok:#10b981; --bad:#ef4444; --line:#2d3b5e;
-    --font-stack:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  }
-  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
-  html,body{height:100%;}
-  body{
-    font-family:var(--font-stack); background:var(--bg); color:var(--txt);
-    overflow:hidden; user-select:none; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  }
-  .screen{position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; justify-content:safe center; padding:4vmin; padding-top:calc(4vmin + env(safe-area-inset-top,0px)); padding-bottom:calc(4vmin + env(safe-area-inset-bottom,0px)); padding-left:calc(4vmin + env(safe-area-inset-left,0px)); padding-right:calc(4vmin + env(safe-area-inset-right,0px)); overflow-y:auto; overscroll-behavior:contain;}
-  .screen.active{display:flex;}
-
-  /* ---------- ATTRACT ---------- */
-  /* ---------- FILIGRANE LOGE ESIG ---------- */
-  #bg-logo{position:fixed; inset:0; z-index:0; pointer-events:none;
-        background:url("logo_esig.jpg") center / min(50vmin,480px) no-repeat;
-        opacity:.12; filter:blur(2px) saturate(1.2);}
-  @media (max-width:700px){ #bg-logo{background-size:min(80vmin,380px); opacity:.08;} }
-
-  /* ---------- MOTIF TEXTURE FOND ---------- */
-  #bg-texture{position:fixed; inset:0; z-index:0; pointer-events:none;
-        background-image:
-          radial-gradient(circle at 50% 0%, rgba(59,130,246,.08) 0%, transparent 60%),
-          radial-gradient(circle at 0% 100%, rgba(245,158,11,.05) 0%, transparent 50%),
-          radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 32px 32px;
-        background-position: 0 0, 0 0, 0 0;
-        opacity:1;}
-
-  #s-attract{background:linear-gradient(180deg, #0f1626 0%, #0b1019 50%, #080c12 100%);}
-  .logo{font-size:clamp(20px,3vmin,34px); letter-spacing:.25em; color:var(--acc); font-weight:700;
-        animation:logoIn .9s cubic-bezier(.2,.9,.3,1.35) .15s backwards;}
-  .brand-logo{height:clamp(44px,7vmin,84px); width:auto; max-width:60vw; object-fit:contain; margin-bottom:1.2vmin;
-        background:#fff; border-radius:18px; padding:.8vmin 1.6vmin; box-shadow:0 10px 30px rgba(0,0,0,.4);
-        display:none;}
-  .brand-logo.loaded{display:block; animation:logoIn .9s cubic-bezier(.2,.9,.3,1.35) both;}
-  @keyframes logoIn{
-        0%{opacity:0; transform:translateY(-60px) scale(.5) rotate(-10deg);}
-        55%{opacity:1; transform:translateY(8px) scale(1.06) rotate(2deg);}
-        75%{transform:translateY(-4px) scale(.98) rotate(-1deg);}
-        100%{opacity:1; transform:none;}
-  }
-  .brand-logo.bye,.logo.bye{animation:logoOut .9s cubic-bezier(.5,0,.8,.4) forwards;}
-  @keyframes logoOut{
-        0%{opacity:1; transform:none;}
-        100%{opacity:0; transform:translateY(-90px) scale(.4) rotate(14deg); filter:blur(6px);}
-  }
-  .logo.bye{display:inline-block;}
-  .title{font-size:clamp(34px,7vmin,84px); font-weight:800; text-align:center; line-height:1.1; margin:1.5vmin 0; letter-spacing:-.02em;}
-  .title em{color:var(--acc); font-style:normal;}
-  .sub{color:var(--mut); font-size:clamp(15px,2.4vmin,26px); text-align:center; max-width:80ch; line-height:1.5; font-weight:400;}
-  .marquee{width:min(92vw,1200px); overflow:hidden; margin:4vmin 0 2vmin; position:relative;}
-  .marquee .track{display:flex; gap:12px; width:max-content; animation:scroll 40s linear infinite;}
-  .marquee:hover .track{animation-play-state:paused;}
-  @keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-  .chip{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:.8vmin 2.2vmin; font-size:clamp(13px,1.9vmin,20px); color:var(--txt); white-space:nowrap;}
-  .chip b{color:var(--acc);}
-  .cta{margin-top:3vmin; display:flex; gap:3vmin; align-items:center; flex-wrap:wrap; justify-content:center;}
-  .btn{cursor:pointer; border:none; border-radius:18px; font-weight:700; font-family:inherit; transition:transform .12s, box-shadow .12s;}
-  .btn:active{transform:scale(.96);}
-  .btn-main{background:var(--acc); color:#231a00; font-size:clamp(22px,4vmin,44px); padding:2.2vmin 6vmin; font-weight:800; box-shadow:0 0 40px rgba(255,176,32,.35); animation:pulse 1.6s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{box-shadow:0 0 30px rgba(255,176,32,.3)}50%{box-shadow:0 0 60px rgba(255,176,32,.6)}}
-  .btn-ghost{background:transparent; color:var(--mut); border:1px solid var(--line); font-size:clamp(13px,1.8vmin,18px); padding:1.2vmin 2.4vmin;}
-  .badge{display:inline-block; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:.8vmin 2vmin; font-size:clamp(12px,1.7vmin,17px); color:var(--mut); margin-top:1.5vmin;}
-  .badge b{color:var(--txt);}
-  #clock{position:fixed; top:2vmin; right:3vmin; color:var(--mut); font-size:clamp(14px,2vmin,22px); font-variant-numeric:tabular-nums;}
-  .standlink{position:fixed; bottom:1.6vmin; right:2.5vmin;}
-
-  /* ---------- GAME ---------- */
-  #s-game{background:linear-gradient(180deg, #0f1626 0%, #080c12 100%);}
-  .prog{width:min(90vw,1100px); height:14px; background:var(--card); border-radius:99px; overflow:hidden; margin-bottom:3vmin; border:1px solid var(--line);}
-  .prog>div{height:100%; width:0%; background:linear-gradient(90deg,var(--acc2),var(--acc)); transition:width .4s ease;}
-  .qtag{color:var(--acc); font-size:clamp(13px,1.9vmin,20px); font-weight:700; letter-spacing:.15em; text-transform:uppercase; margin-bottom:1.5vmin;}
-  .q{font-size:clamp(28px,5.2vmin,60px); font-weight:700; text-align:center; margin-bottom:4vmin; max-width:90ch; text-shadow:0 4px 24px rgba(47,107,255,.35); line-height:1.15; letter-spacing:-.01em;}
-  .duel{display:flex; gap:3vmin; width:min(92vw,1100px); flex-wrap:wrap; justify-content:center;}
-  .choice{flex:1 1 320px; max-width:480px; background:linear-gradient(165deg,#26335e 0%,#1a2340 55%,#141b36 100%); border:2px solid #3a4a80; border-radius:22px; padding:4vmin 2.5vmin; font-size:clamp(21px,3.6vmin,42px); font-weight:600; text-align:center; cursor:pointer; color:var(--txt); font-family:inherit; transition:border-color .15s, background .15s, transform .12s, box-shadow .2s; line-height:1.3; box-shadow:0 8px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);}
-  .choice:hover{border-color:var(--acc2); background:var(--card2);}
-  .choice:active{transform:scale(.97);}
-  .choice .k{display:block; font-size:.55em; color:var(--mut); font-weight:500; margin-bottom:.6em; letter-spacing:.08em;}
-  .opts{display:flex; gap:2vmin; flex-wrap:wrap; justify-content:center; width:min(92vw,1100px);}
-  .opt{background:linear-gradient(165deg,#26335e 0%,#1a2340 55%,#141b36 100%); border:2px solid #3a4a80; border-radius:16px; padding:2.6vmin 3vmin; font-size:clamp(17px,2.8vmin,28px); font-weight:500; cursor:pointer; color:var(--txt); font-family:inherit; transition:all .15s; flex:1 1 200px; max-width:300px; box-shadow:0 6px 22px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.08); line-height:1.35;}
-  .opt:hover{border-color:var(--acc); background:var(--card2);}
-  .opt:active{transform:scale(.97);}
-
-  /* ---------- RESULT ---------- */
-  #s-result{background:linear-gradient(180deg, #0f1626 0%, #080c12 100%); overflow-y:auto;}
-  .res-wrap{width:min(94vw,1150px); display:flex; flex-direction:column; gap:2.4vmin; padding-bottom:4vmin;}
-  .res-head{text-align:center;}
-  .res-head .qtag{margin-bottom:.5vmin;}
-  .profile{font-size:clamp(26px,5vmin,54px); font-weight:900; color:var(--acc);}
-  .master1{font-size:clamp(20px,3.4vmin,38px); font-weight:800; margin-top:.5vmin;}
-  .master1 small{display:block; color:var(--mut); font-weight:600; font-size:.6em; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.4em;}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2vmin;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:2.4vmin 2.6vmin;}
-  .card h3{font-size:clamp(14px,2vmin,19px); color:var(--acc); letter-spacing:.08em; text-transform:uppercase; margin-bottom:1vmin; font-weight:600;}
-  .card p,.card li{font-size:clamp(13px,1.9vmin,19px); color:var(--txt); line-height:1.55; font-weight:400;}
-  .card ul{list-style:none;}
-  .card li{padding-left:1.4em; position:relative; margin:.4em 0;}
-  .card li::before{content:"▸"; position:absolute; left:0; color:var(--acc2);}
-  .fric-answer{border-left:4px solid var(--acc);}
-  .src{color:var(--mut); font-size:.85em;}
-  .src b{color:var(--acc);}
-
-  .form{background:var(--card2); border:2px solid var(--acc); border-radius:20px; padding:2.6vmin; width:min(92vw,760px); margin:0 auto;}
-  .form h3{font-size:clamp(16px,2.6vmin,26px); text-align:center; margin-bottom:1.2vmin;}
-  .form .why{color:var(--mut); font-size:clamp(12px,1.8vmin,17px); text-align:center; margin-bottom:2vmin;}
-  .fields{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.6vmin; margin-bottom:1.6vmin;}
-  .fields label{display:block; font-size:clamp(11px,1.6vmin,15px); color:var(--mut); margin-bottom:.4em; font-weight:700;}
-  .fields input,.fields select{width:100%; background:var(--bg); border:1px solid var(--line); border-radius:12px; color:var(--txt); font-size:clamp(14px,2vmin,20px); padding:1.2em 1em; font-family:inherit;}
-  .fields input:focus,.fields select:focus{outline:none; border-color:var(--acc2);}
-  .consent{display:flex; gap:1em; align-items:flex-start; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:1.4em; margin-bottom:2vmin; cursor:pointer;}
-  .consent input{width:22px; height:22px; flex:none; margin-top:.2em; accent-color:var(--acc);}
-  .consent span{font-size:clamp(12px,1.8vmin,17px); color:var(--txt); line-height:1.4;}
-  .form .actions{display:flex; gap:2vmin; justify-content:center; flex-wrap:wrap;}
-  .btn-submit{background:var(--ok); color:#04150a; font-size:clamp(17px,2.6vmin,26px); padding:1.6vmin 4vmin;}
-  .btn-skip{background:transparent; color:var(--mut); border:1px solid var(--line); font-size:clamp(14px,2vmin,20px); padding:1.4vmin 3vmin;}
-  .err{color:var(--bad); text-align:center; font-size:clamp(13px,1.9vmin,18px); min-height:1.4em; margin-top:.8em;}
-
-  /* ---------- STAND ---------- */
-  #s-stand{background:#0d111a; overflow-y:auto;}
-  .stand-wrap{width:min(94vw,1100px); padding:3vmin 0 6vmin;}
-  .pinbox{max-width:420px; margin:15vh auto; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:22px; padding:4vmin;}
-  .pinbox input{width:100%; background:var(--bg); border:1px solid var(--line); border-radius:14px; color:var(--txt); font-size:clamp(18px,4vmin,26px); text-align:center; padding:.8em; letter-spacing:.4em; font-family:inherit; margin:2vmin 0;}
-  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2vmin; margin-bottom:3vmin;}
-  .stat{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:2.4vmin; text-align:center;}
-  .stat .n{font-size:clamp(30px,5vmin,56px); font-weight:900; color:var(--acc);}
-  .stat .l{color:var(--mut); font-size:clamp(12px,1.8vmin,17px); margin-top:.4em;}
-  table{width:100%; border-collapse:collapse; background:var(--card); border-radius:16px; overflow:hidden; font-size:clamp(12px,1.8vmin,17px); margin-bottom:3vmin;}
-  th,td{padding:1em; text-align:left; border-bottom:1px solid var(--line);}
-  th{background:var(--card2); color:var(--acc); font-size:.85em; text-transform:uppercase; letter-spacing:.08em;}
-  .bar-row{display:flex; align-items:center; gap:1em; margin:.6em 0; font-size:clamp(13px,1.9vmin,18px);}
-  .bar-row .lbl{width:220px; color:var(--mut);}
-  .bar-row .bar{flex:1; height:14px; background:var(--card2); border-radius:99px; overflow:hidden;}
-  .bar-row .bar>div{height:100%; background:var(--acc);}
-  .bar-row .val{width:3ch; text-align:right; font-weight:800;}
-  /* ---------- ESPACE STAND : ADMIN ---------- */
-  .adm-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1em;margin-bottom:3vmin;}
-  .adm-head h2{font-size:clamp(20px,3.4vmin,34px);}
-  .search{background:var(--bg); border:1px solid var(--line); border-radius:12px; color:var(--txt);
-        font-size:clamp(13px,1.9vmin,18px); padding:.9em 1.2em; width:min(320px,80vw); font-family:inherit;}
-  .search:focus{outline:none; border-color:var(--acc2);}
-  .btn-small{font-size:clamp(12px,1.7vmin,16px); padding:.7em 1.4em; border-radius:12px;}
-  .icon-btn{background:var(--card2); border:1px solid var(--line); color:var(--txt); border-radius:10px;
-        padding:.35em .7em; cursor:pointer; font-size:1em; transition:all .15s; font-family:inherit;}
-  .icon-btn:hover{border-color:var(--acc); transform:scale(1.1);}
-  .icon-btn.del:hover{border-color:var(--bad); color:var(--bad);}
-  .funnel{display:flex;flex-direction:column;gap:.9em;}
-  .funnel .frow{display:flex;align-items:center;gap:1em;font-size:clamp(12px,1.8vmin,17px);}
-  .funnel .fl{width:130px;color:var(--mut);text-align:right;}
-  .funnel .fb{flex:1;height:26px;background:var(--card2);border-radius:8px;overflow:hidden;position:relative;}
-  .funnel .fb>div{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--acc2),var(--acc));width:0;transition:width 1s cubic-bezier(.2,.8,.3,1);}
-  .funnel .fv{width:5ch;font-weight:800;color:var(--acc);}
-  td.actions{white-space:nowrap;}
-  .live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:.5em;
-        animation:livePulse 1.6s ease-in-out infinite;}
-  @keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
-  .toast{position:fixed; bottom:3vmin; left:50%; transform:translateX(-50%); background:var(--ok); color:#04150a; font-weight:800; padding:1.2em 2.4em; border-radius:14px; font-size:clamp(14px,2vmin,20px); opacity:0; transition:opacity .3s; pointer-events:none; z-index:50;}
-  .toast.show{opacity:1;}
-
-  /* ---------- ANIMATIONS ---------- */
-  @keyframes screenIn{from{opacity:0; transform:translateY(24px) scale(.985);} to{opacity:1; transform:none;}}
-  .screen.active{animation:screenIn .45s cubic-bezier(.22,.9,.3,1);}
-
-  @keyframes floaty{0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(4vmin,-3vmin) scale(1.08);} 66%{transform:translate(-3vmin,3vmin) scale(.95);}}
-  .blob{position:fixed; border-radius:50%; filter:blur(90px); opacity:.35; pointer-events:none; z-index:0; animation:floaty 14s ease-in-out infinite;}
-  .blob.b1{width:44vmax; height:44vmax; background:#2f6bff; top:-18vmax; left:-12vmax;}
-  .blob.b2{width:36vmax; height:36vmax; background:#ffb020; bottom:-16vmax; right:-10vmax; animation-delay:-7s;}
-  .blob.b3{width:28vmax; height:28vmax; background:#7a2fff; top:40%; left:55%; animation-delay:-4s; opacity:.22;}
-
-  @keyframes popIn{from{opacity:0; transform:translateY(26px) scale(.94);} to{opacity:1; transform:none;}}
-  .pop{animation:popIn .5s cubic-bezier(.2,.9,.3,1.2) both;}
-
-  @keyframes cardIn{from{opacity:0; transform:translateY(30px) rotateX(8deg);} to{opacity:1; transform:none;}}
-  .res-wrap .card,.res-wrap .form{animation:cardIn .55s cubic-bezier(.22,.9,.3,1) backwards;}
-  .res-wrap .grid .card:nth-child(1){animation-delay:.15s}
-  .res-wrap .grid .card:nth-child(2){animation-delay:.28s}
-  .res-wrap .grid .card:nth-child(3){animation-delay:.41s}
-  .res-wrap .form{animation-delay:.55s}
-  .res-head .profile{animation:popIn .6s cubic-bezier(.2,.9,.3,1.3) .05s backwards;}
-  .res-head .master1{animation:popIn .55s .18s cubic-bezier(.2,.9,.3,1.2) backwards;}
-
-  @keyframes choiceIn{from{opacity:0; transform:translateY(30px) scale(.9);} to{opacity:1; transform:none;}}
-  .choice.anim,.opt.anim{animation:choiceIn .4s cubic-bezier(.2,.9,.3,1.15) backwards;}
-  .choice{transition:border-color .15s, background .15s, transform .12s, box-shadow .2s;}
-  .choice:hover{box-shadow:0 10px 40px rgba(47,107,255,.25);}
-  .choice.picked-a{border-color:var(--ok); background:rgba(34,197,94,.12);}
-  .choice.picked-b{border-color:var(--acc); background:rgba(255,176,32,.12);}
-
-  @keyframes barGrow{from{width:0} to{width:var(--w)}}
-  .prog>div{transition:width .5s cubic-bezier(.3,.8,.3,1);}
-
-  @keyframes glowPulse{0%,100%{box-shadow:0 0 30px rgba(255,176,32,.3);}50%{box-shadow:0 0 70px rgba(255,176,32,.65),0 0 120px rgba(47,107,255,.35);}}
-  .btn-main{animation:pulse 1.6s ease-in-out infinite, glowPulse 2.4s ease-in-out infinite;}
-
-  @keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
-  .title em{background:linear-gradient(90deg,var(--acc),#ff6b6b,var(--acc2),var(--acc)); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmer 4s linear infinite, popIn .6s .38s cubic-bezier(.2,.9,.3,1.3) backwards;}
-
-  #confetti{position:fixed; inset:0; pointer-events:none; z-index:100;}
-  .stat .n{transition:color .3s;}
-
-  /* ---------- MOTION DESIGN : MASCOTTE & MICRO-INTERACTIONS ---------- */
-  .guide{position:fixed; left:2vmin; bottom:2vmin; z-index:25; display:flex; flex-direction:column; align-items:flex-start; gap:1vmin;
-        opacity:0; transform:translateY(30px); transition:opacity .5s, transform .5s cubic-bezier(.2,.9,.3,1.2); pointer-events:none;}
-  body.game-on .guide{opacity:1; transform:none;}
-  .guide .bubble{position:relative; background:#fff; color:#141a2e; font-size:clamp(14px,2vmin,22px); font-weight:700;
-        padding:1em 1.4em; border-radius:16px 16px 16px 4px; max-width:36ch; line-height:1.35;
-        box-shadow:0 12px 30px rgba(0,0,0,.35); min-height:2.6em;}
-  .guide .bubble::after{content:""; position:absolute; left:18px; bottom:-9px; border:10px solid transparent; border-top-color:#fff; border-bottom:0;}
-  .guide .bubble .caret{display:inline-block; width:2px; height:1em; background:#2f6bff; vertical-align:-.15em; margin-left:2px; animation:blinkCaret .8s steps(1) infinite;}
-  @keyframes blinkCaret{50%{opacity:0}}
-  .mascot{width:clamp(110px,15vmin,190px); filter:drop-shadow(0 14px 24px rgba(0,0,0,.4)); animation:mascotBob 3.2s ease-in-out infinite;}
-  @keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
-  .mascot svg{width:100%; height:auto; display:block;}
-  .mascot .eyes{transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite;}
-  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-  .mascot .armR{transform-box:view-box; transform-origin:150px 132px; animation:pointArm 2.2s ease-in-out infinite;}
-  @keyframes pointArm{0%,100%{transform:rotate(38deg)}50%{transform:rotate(58deg)}}
-  .mascot .bodyG{animation:squash 3.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center bottom;}
-  @keyframes squash{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.97)}}
-  .mascot .star{transform-box:fill-box; transform-origin:center; animation:starSpin 5s linear infinite;}
-  @keyframes starSpin{to{transform:rotate(360deg)}}
-
-  /* Boutons modernes */
-  .btn{position:relative; overflow:hidden; isolation:isolate;}
-  .btn::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:2px;
-        background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
-        background-size:250% 100%; background-position:120% 0; transition:background-position .8s ease; z-index:-1;}
-  .btn:hover::before{background-position:-120% 0;}
-  .btn-main{transition:transform .18s cubic-bezier(.2,.9,.3,1.4), box-shadow .25s;}
-  .btn-main:hover{transform:translateY(-4px) scale(1.04);}
-  .btn-main:active{transform:translateY(0) scale(.97);}
-  .btn-ghost{transition:all .2s;}
-  .btn-ghost:hover{color:var(--txt); border-color:var(--acc2); background:rgba(47,107,255,.12); transform:translateY(-2px);}
-  .btn-submit{transition:transform .18s, box-shadow .2s;}
-  .btn-submit:hover{transform:translateY(-3px); box-shadow:0 12px 34px rgba(34,197,94,.35);}
-
-  /* Bouton « JE JOUE » : maintien enfoncé avec jauge */
-  .hold-btn{position:relative; overflow:hidden;}
-  .hold-btn .hold-fill{position:absolute; left:0; bottom:0; height:7px; width:0%;
-        background:linear-gradient(90deg,#fff,#ffe9a8); opacity:.85; border-radius:0 0 18px 18px;
-        box-shadow:0 0 18px rgba(255,255,255,.7); transition:width .06s linear;}
-  .hold-btn.holding{animation:holdShake .5s ease-in-out infinite;}
-  @keyframes holdShake{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
-  .hold-hint{color:var(--mut); font-size:clamp(11px,1.5vmin,15px); margin-top:.8vmin; letter-spacing:.08em;}
-  .hold-hint b{color:var(--acc); animation:hintPulse 1.4s ease-in-out infinite;}
-  @keyframes hintPulse{50%{opacity:.4}}
-
-  /* Cartes : coins animés + tilt 3D */
-  .card{position:relative; transition:transform .25s cubic-bezier(.2,.9,.3,1), border-color .25s, box-shadow .25s; transform-style:preserve-3d;}
-  .card::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; border-radius:18px 18px 0 0;
-        background:linear-gradient(90deg,var(--acc2),var(--acc)); opacity:.85;}
-  .card:hover{border-color:#3d55a8; box-shadow:0 18px 45px rgba(0,0,0,.4), 0 0 0 1px rgba(47,107,255,.25);}
-  .tilt{transition:transform .18s ease-out; will-change:transform;}
-  .ic{display:inline-block; width:1.6em; height:1.6em; vertical-align:-.3em; margin-right:.4em; animation:floaty 5s ease-in-out infinite;}
-  .ic svg{width:100%; height:100%;}
-
-  /* Choix de duel : liseré animé */
-  .choice{position:relative; overflow:hidden;}
-  .choice::after{content:""; position:absolute; left:0; right:0; bottom:0; height:4px;
-        background:linear-gradient(90deg,var(--acc2),var(--acc)); transform:scaleX(0); transform-origin:left; transition:transform .3s ease;}
-  .choice:hover::after{transform:scaleX(1);}
-  .choice.picked-a::after,.choice.picked-b::after{transform:scaleX(1);}
-
-  /* Titres : révélation mot à mot */
-  .title .w{display:inline-block; opacity:0; animation:wordUp .7s cubic-bezier(.16,.9,.3,1.2) forwards;}
-  @keyframes wordUp{from{opacity:0; transform:translateY(.7em) rotateX(50deg);} to{opacity:1; transform:none;}}
-
-  /* Barres d'affinités */
-  .affbar{display:flex; align-items:center; gap:.8em; margin:.55em 0; font-size:clamp(11px,1.6vmin,15px);}
-  .affbar .nm{flex:0 0 42%; color:var(--mut); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .affbar .tr{flex:1; height:12px; background:var(--card2); border-radius:99px; overflow:hidden;}
-  .affbar .fl{height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--acc2),var(--acc)); transition:width 1s cubic-bezier(.2,.8,.3,1);}
-  .affbar .vl{flex:0 0 3ch; text-align:right; font-weight:800; color:var(--acc);}
-
-  /* ---------- PERSONNAGES AMBIANTS (multi avatars animés) ---------- */
-  #chara-layer{position:fixed; inset:0; z-index:6; pointer-events:none; overflow:hidden;}
-  .chara{position:absolute; opacity:.95; filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));}
-  .chara svg{width:100%; height:auto; display:block; overflow:visible;}
-  .chara .in{display:block;}
-  .chara .eyes{transform-box:fill-box; transform-origin:center; animation:blink 4.2s infinite;}
-  .chara .armW{transform-box:view-box; transform-origin:76px 52px; animation:waveArm 1.1s ease-in-out infinite;}
-  @keyframes waveArm{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
-
-  /* Déplacement horizontal (marche gauche ↔ droite) */
-  .chara.mv{animation:chWalk var(--wd,22s) linear infinite;}
-  .chara.mv.rev{animation-direction:reverse;}
-  @keyframes chWalk{from{transform:translateX(-18vw)}to{transform:translateX(118vw)}}
-
-  /* Animations verticales / rotations sur le corps */
-  .chara.in-float .in{animation:chFloat var(--bd,5s) ease-in-out var(--ad,0s) infinite;}
-  .chara.in-hop .in{animation:chHop var(--bd,2.6s) cubic-bezier(.3,.7,.4,1) var(--ad,0s) infinite;}
-  .chara.in-spin .in{animation:chSpin var(--bd,4s) ease-in-out var(--ad,0s) infinite;}
-  .chara.in-sway .in{animation:chSway var(--bd,3.4s) ease-in-out var(--ad,0s) infinite;}
-  @keyframes chFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg)}}
-  @keyframes chHop{0%,100%{transform:translateY(0) scaleY(1)}30%{transform:translateY(-34px) scaleY(1.05)}55%{transform:translateY(0) scaleY(.92)}70%{transform:translateY(-12px) scaleY(1.02)}}
-  @keyframes chSpin{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(9deg) translateY(-10px)}}
-  @keyframes chSway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
-
-  /* Personnage de réaction au clic (pop +Disappear) */
-  .react{position:fixed; z-index:70; pointer-events:none; width:clamp(50px,7vmin,90px);
-        animation:reactPop 1.5s cubic-bezier(.2,.9,.3,1.3) forwards;}
-  .react svg{width:100%; height:auto; display:block; overflow:visible; filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));}
-  @keyframes reactPop{
-    0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg); opacity:0;}
-    25%{opacity:1; transform:translate(-50%,-70%) scale(1.15) rotate(8deg);}
-    55%{transform:translate(-50%,-95%) scale(1) rotate(-6deg);}
-    100%{transform:translate(-50%,-160%) scale(.9) rotate(10deg); opacity:0;}
-  }
-
-  /* Particules ambiantes infinies */
-  #fx{position:fixed; inset:0; z-index:8; pointer-events:none;}
-
-  /* Brillance qui suit la souris sur les cartes */
-  .card,.form{position:relative;}
-  .card::after,.form::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:1;
-        background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(120,160,255,.14), transparent 65%);
-        opacity:0; transition:opacity .3s;}
-  .card:hover::after,.form:hover::after{opacity:1;}
-
-  /* Étincelle animée dans chaque choix (∞) */
-  .choice::before,.opt::before{content:"✦"; position:absolute; top:.6em; right:.8em; color:var(--acc);
-        font-size:.8em; opacity:.7; animation:twinkle 2.2s ease-in-out var(--td,0s) infinite;}
-  .opt::before{content:"◆"; color:var(--acc2);}
-  @keyframes twinkle{0%,100%{transform:scale(.6) rotate(0); opacity:.35;}50%{transform:scale(1.25) rotate(45deg); opacity:1;}}
-
-  /* Pop au moment du choix */
-  @keyframes pickPop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
-  .choice.picked-a,.choice.picked-b{animation:pickPop .45s cubic-bezier(.2,.9,.3,1.3);}
-
-  .mascot{width:clamp(190px,27vmin,340px);}
-
-  /* ---------- QR CODE / PREUVE SOCIALE / OBJECTIF / PRINT ---------- */
-  .qr-box{margin-top:2vmin; text-align:center;}
-  .qr-box img{width:clamp(90px,13vmin,140px); height:auto; background:#fff; border-radius:14px; padding:.6vmin; box-shadow:0 8px 24px rgba(0,0,0,.4); display:none;}
-  .qr-box img.loaded{display:inline-block;}
-  .qr-box p{color:var(--mut); font-size:clamp(11px,1.6vmin,16px); margin-top:.8vmin;}
-  .social{display:flex; gap:1.4vmin; justify-content:center; flex-wrap:wrap; margin-top:1.6vmin;}
-  .social .sp{background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:14px; padding:.9vmin 1.8vmin; font-size:clamp(12px,1.8vmin,18px); color:var(--mut);}
-  .social .sp b{color:var(--acc); font-size:1.15em;}
-  .social .sp.last{border-color:rgba(34,197,94,.4);}
-  .objective{margin-top:2.4vmin; width:min(80vw,560px);}
-  .objective .obj-lbl{display:flex;justify-content:space-between;font-size:clamp(11px,1.6vmin,15px);color:var(--mut);margin-bottom:.5em;}
-  .objective .obj-bar{height:16px;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden;}
-  .objective .obj-bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--acc));transition:width 1.2s cubic-bezier(.2,.8,.3,1);border-radius:99px;}
-  .objective.done .obj-bar>div{background:linear-gradient(90deg,var(--ok),#4ade80);animation:objPulse 1.4s ease-in-out infinite;}
-  @keyframes objPulse{50%{filter:brightness(1.4)}}
-  .demo-badge{position:fixed; top:2vmin; left:3vmin; z-index:30; background:rgba(239,68,68,.15); border:1px solid rgba(239,68,68,.5); color:#ffb4b4; font-size:clamp(10px,1.4vmin,14px); font-weight:800; letter-spacing:.15em; padding:.6em 1.2em; border-radius:10px; display:none;}
-  body.demo .demo-badge{display:block;}
-
-  /* Fiche Master imprimable */
-  #print-fiche{display:none;}
-  @media print{
-    body>*{display:none !important;}
-    #print-fiche{display:block !important; position:static; padding:0; font-family:Arial,sans-serif; color:#111;}
-    #print-fiche h1{font-size:26px; color:#123a9e; border-bottom:3px solid #ffb020; padding-bottom:8px;}
-    #print-fiche h2{font-size:19px; margin-top:18px; color:#123a9e;}
-    #print-fiche .fiche-grid{display:flex; gap:20px; margin-top:12px;}
-    #print-fiche .fiche-grid>div{flex:1; border:1px solid #ccc; border-radius:10px; padding:14px;}
-    #print-fiche li{margin:6px 0; font-size:14px;}
-    #print-fiche .warn{background:#fff8e1; border:1px solid #ffb020; border-radius:8px; padding:10px; font-size:13px; margin-top:14px;}
-    #print-fiche .fiche-head{display:flex; align-items:center; gap:16px;}
-    #print-fiche .fiche-head img{height:72px; width:auto;}
-    #print-fiche .foot{margin-top:22px; font-size:12px; color:#555;}
-  }
-
-  @media (max-width:700px){
-    .duel{flex-direction:column; align-items:center;}
-    .blob{opacity:.15;}              /* fond animé conservé mais discret sur mobile */
-    .card:hover{transform:none;}
-    #chara-layer{display:none;}
-
-    /* Mascotte compacte sur mobile (guide toujours visible) */
-    .guide{left:1.5vmin; bottom:1.5vmin;}
-    .mascot{width:clamp(80px,22vw,120px);}
-    .guide .bubble{font-size:12px; max-width:26ch; padding:.8em 1em; min-height:2.2em;}
-
-    /* Compacité mobile */
-    .screen{padding:3vmin;}
-    .prog{margin-bottom:2vmin; height:10px;}
-    .q{margin-bottom:3vmin;}
-    .choice,.opt{width:100%; max-width:420px; padding:3vmin 2vmin;}
-    .btn,.choice,.opt{touch-action:manipulation;}
-    .btn-main{padding:1.8vmin 5vmin; font-size:clamp(20px,5.5vmin,32px);}
-    .cta{gap:2vmin;}
-    .qr-box img{width:clamp(80px,20vmin,110px);}
-    .social .sp{padding:.7vmin 1.2vmin; font-size:clamp(11px,3vmin,15px);}
-    .objective{width:92vw;}
-    .fields{grid-template-columns:1fr;}
-    .fields input,.fields select{font-size:16px;}   /* évite le zoom auto d'iOS */
-    .form{padding:4vmin 3vmin;}
-    .grid{gap:1.6vmin;}
-    .stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1.4vmin;}
-    .stat{padding:1.8vmin;}
-    .card,.form{padding:2vmin;}
-    .bar-row .lbl{width:110px; font-size:.8em;}
-    .affbar .nm{flex-basis:60%; font-size:.85em;}
-    .res-wrap{width:96vw;}
-    .stand-wrap{width:96vw; padding:2vmin 0 8vmin;}
-    .pinbox{margin:10vh auto; padding:6vmin 5vmin;}
-    .adm-head h2{font-size:clamp(17px,4.5vmin,24px);}
-    .toast{font-size:clamp(12px,3.4vmin,16px); padding:1em 1.6em; max-width:90vw; text-align:center;}
-    #clock{display:none;}
-    .demo-badge{top:1.5vmin; left:2vmin; font-size:10px;}
-    table{font-size:clamp(11px,2.8vmin,14px);}
-  }
-
-  /* ---------- RESPONSIVE : écrans bas / mobiles ---------- */
-  @media (max-height:820px){
-    .title{font-size:clamp(28px,5.6vmin,60px); margin:1vmin 0;}
-    .logo{font-size:clamp(16px,2.4vmin,26px);}
-    .brand-logo{height:clamp(36px,5.5vmin,60px);}
-    .sub{font-size:clamp(12px,2vmin,20px);}
-    .marquee{margin:2vmin 0 1vmin;}
-    .badge{margin-top:1vmin; padding:.6vmin 1.6vmin;}
-    .social{margin-top:1vmin;}
-    .objective{margin-top:1.2vmin;}
-    .cta{margin-top:1.5vmin;}
-    .btn-main{padding:1.6vmin 4.5vmin;}
-    .qr-box{margin-top:1vmin;}
-    .mascot{width:clamp(140px,19vmin,230px);}
-    .guide .bubble{font-size:clamp(12px,1.7vmin,18px); max-width:32ch;}
-  }
-  @media (max-height:560px){
-    .marquee,.objective,.social{display:none;}
-    .guide,.mascot{display:none;}
-    .title{font-size:clamp(24px,7vmin,44px);}
-  }
-  @media (max-width:480px){
-    .pinbox{margin:8vh auto; padding:6vmin 4vmin;}
-    .fields{grid-template-columns:1fr;}
-    .bar-row .lbl{width:130px; font-size:.85em;}
-    .affbar .nm{flex-basis:55%;}
-    .stand-wrap{padding:2vmin 0 8vmin;}
-  }
-</style>
-</head>
-<body>
-
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-<div id="bg-texture"></div>
-<div id="bg-logo"></div>
-<canvas id="confetti"></canvas>
-<canvas id="fx"></canvas>
-<div id="chara-layer"></div>
-<div id="clock"></div>
-
-<!-- Mascotte guide animée (visible pendant le jeu et le résultat) -->
-<div class="guide" id="guide">
-  <div class="bubble"><span id="bubble-text"></span><span class="caret"></span></div>
-  <div class="mascot" aria-hidden="true">
-    <svg viewBox="0 0 260 250">
-      <defs>
-        <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#7db0ff"/><stop offset="1" stop-color="#123a9e"/>
-        </linearGradient>
-      </defs>
-      <!-- ombre -->
-      <ellipse cx="130" cy="240" rx="70" ry="10" fill="rgba(0,0,0,.35)"/>
-      <!-- jambes -->
-      <rect x="98" y="186" width="20" height="46" rx="10" fill="#3b4763"/>
-      <rect x="142" y="186" width="20" height="46" rx="10" fill="#3b4763"/>
-      <!-- chaussures -->
-      <ellipse cx="102" cy="236" rx="18" ry="9" fill="#141a2e"/>
-      <ellipse cx="158" cy="236" rx="18" ry="9" fill="#141a2e"/>
-      <!-- corps -->
-      <g class="bodyG">
-        <rect x="70" y="110" width="120" height="90" rx="30" fill="#2f6bff"/>
-        <rect x="70" y="110" width="120" height="90" rx="30" fill="url(#shirtGrad)" opacity=".35"/>
-        <path d="M112 116 l18 16 18-16" stroke="#fff" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="130" cy="160" r="12" fill="#fff" opacity=".9"/>
-        <path d="M130 172 v14" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-      </g>
-      <!-- bras gauche (repos) -->
-      <rect x="56" y="128" width="34" height="16" rx="8" fill="#2456d6" transform="rotate(18 74 136)"/>
-      <circle cx="58" cy="148" r="11" fill="#f2c89b"/>
-      <!-- bras droit (pointe vers les choix) -->
-      <g class="armR">
-        <rect x="168" y="122" width="62" height="18" rx="9" fill="#2f6bff"/>
-        <rect x="222" y="124" width="30" height="14" rx="7" fill="#f2c89b"/>
-        <circle cx="252" cy="131" r="12" fill="#f2c89b"/>
-        <path d="M250 124 l14 -6 M252 131 l16 0 M250 138 l14 6" stroke="#d9a878" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <!-- tête -->
-      <circle cx="130" cy="66" r="46" fill="#f4cfa5"/>
-      <!-- cheveux -->
-      <path d="M84 66 Q82 22 130 22 Q178 22 176 66 Q168 40 148 44 Q160 52 152 60 Q150 38 130 38 Q110 38 108 60 Q100 52 112 44 Q92 40 84 66 Z" fill="#3a2a1c"/>
-      <!-- yeux (clignotent) -->
-      <g class="eyes">
-        <circle cx="112" cy="70" r="6" fill="#1c2333"/>
-        <circle cx="148" cy="70" r="6" fill="#1c2333"/>
-        <circle cx="114" cy="68" r="2" fill="#fff"/>
-        <circle cx="150" cy="68" r="2" fill="#fff"/>
-      </g>
-      <!-- sourcils -->
-      <path d="M102 56 q10 -6 20 -2 M138 54 q10 -4 20 2" stroke="#3a2a1c" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <!-- sourire -->
-      <path d="M112 92 Q130 108 148 92" stroke="#8a5a33" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <!-- mains -->
-      <!-- étoiles décoratives -->
-      <g class="star" transform="translate(40 60)">
-        <path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="#ffb020"/>
-      </g>
-      <g class="star" style="animation-delay:-2.5s" transform="translate(228 84) scale(.7)">
-        <path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="#2f6bff"/>
-      </g>
-    </svg>
-  </div>
-</div>
-
-<!-- ============ ÉCRAN 1 : ATTIRANCE (TV) ============ -->
-<section class="screen active" id="s-attract">
-  <img id="brand-logo" class="brand-logo" src="logo_esig.jpg" alt="ESIG Global Success"
-       onload="this.classList.add('loaded');document.getElementById('brand-text').style.display='none'"
-       onerror="this.style.display='none'">
-  <div class="logo" id="brand-text">ESIG GLOBAL SUCCESS</div>
-  <h1 class="title">Dans 3 ans,<br>tu seras <em>où</em>&nbsp;?</h1>
-  <p class="sub">Découvre en 90 secondes le Master qui te correspond parmi les <b>17 Masters de l'ESIG</b>.</p>
-  <div class="marquee"><div class="track" id="marquee"></div></div>
-  <div class="badge">Entrée dès <b>Bac+2</b> &nbsp;•&nbsp; Jeu gratuit en <b>90 s</b> &nbsp;•&nbsp; Zéro application à télécharger</div>
-  <div class="social" id="social-proof"></div>
-  <div class="objective" id="objective-box">
-    <div class="obj-lbl"><span>🎯 Objectif du jour : <b id="obj-target">20</b> contacts</span><span id="obj-count">0 / 20</span></div>
-    <div class="obj-bar"><div id="obj-fill"></div></div>
-  </div>
-  <div class="cta">
-    <div style="text-align:center">
-      <button class="btn btn-main hold-btn" id="btn-play">
-        <span class="hold-label">JE JOUE</span>
-        <span class="hold-fill"></span>
-      </button>
-      <div class="hold-hint">👆 <b>Appuie longuement</b> sur le bouton pour jouer</div>
-    </div>
-    <button class="btn btn-ghost" onclick="openStand()">Espace Stand</button>
-  </div>
-  <div class="qr-box">
-    <img id="qr-img" src="qr.png" alt="QR code — joue sur ton téléphone"
-         onload="this.classList.add('loaded')" onerror="this.style.display='none'">
-    <p id="qr-caption">Scanne le QR code avec ton téléphone pour jouer sur mobile</p>
-  </div>
-</section>
-
-<!-- ============ ÉCRAN 2 : JEU ============ -->
-<section class="screen" id="s-game">
-  <div class="prog"><div id="progbar"></div></div>
-  <div class="qtag" id="qtag">Question 1 / 6</div>
-  <div class="q" id="qtext"></div>
-  <div class="duel" id="duel" style="display:none"></div>
-  <div class="opts" id="opts" style="display:none"></div>
-</section>
-
-<!-- ============ ÉCRAN 3 : RÉSULTAT + CONSENTEMENT ============ -->
-<section class="screen" id="s-result">
-  <div class="res-wrap">
-    <div class="res-head">
-      <div class="qtag">Ton résultat</div>
-      <div class="profile" id="r-profile"></div>
-      <div class="master1"><small>Ton Master conseillé n°1</small><span id="r-master1"></span></div>
-      <div class="master1" style="font-size:.7em;color:var(--mut)">Second choix : <span id="r-master2"></span></div>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ffb020" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#ffb020" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#ffb020" stroke-width="2" stroke-linecap="round"/></svg></span>Pourquoi ce Master ?</h3>
-        <p id="r-why"></p>
-      </div>
-      <div class="card">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#2f6bff" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" stroke="#2f6bff" stroke-width="2"/></svg></span>Ce que l'ESIG t'apporte</h3>
-        <ul>
-          <li>Réseau international et partenariats avec les entreprises</li>
-          <li>Insertion professionnelle et accompagnement</li>
-          <li>Témoignages d'anciens étudiants</li>
-          <li>Rentrée prochaine : <b>14 décembre 2026</b> <span class="src">(source : TikTok officiel ESIG — <b>à confirmer par l'ESIG</b>)</span></li>
-        </ul>
-      </div>
-      <div class="card fric-answer">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 L22 20 H2 Z" stroke="#ef4444" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#ef4444"/></svg></span>Ton frein : <span id="r-fric"></span></h3>
-        <p id="r-fric-answer"></p>
-      </div>
-      <div class="card">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/></svg></span> Tes affinités</h3>
-        <div id="aff-bars"></div>
-      </div>
-    </div>
-
-    <div style="text-align:center">
-      <button class="btn btn-ghost" onclick="printFiche()">🖨 Imprimer ma fiche Master</button>
-    </div>
-
-    <div class="form" id="consentForm">
-      <h3>Reçois ta fiche Master + ton avantage Foire Togo 2000</h3>
-      <p class="why">En cochant la case, tu acceptes que l'ESIG conserve tes coordonnées pour t'envoyer ta fiche Master et te recontacter après la foire (WhatsApp sous 48 h, appel sous 72 h).</p>
-      <label class="consent">
-        <input type="checkbox" id="c-check">
-        <span>J'accepte que l'ESIG conserve mes coordonnées pour m'envoyer ma fiche Master et me recontacter suite à la Foire Togo 2000.</span>
-      </label>
-      <div class="fields">
-        <div><label>Prénom *</label><input id="c-first" maxlength="40" autocomplete="off"></div>
-        <div><label>WhatsApp *</label><input id="c-wapp" inputmode="tel" maxlength="20" placeholder="Ex : 90 00 00 00" autocomplete="off"></div>
-        <div><label>Email (facultatif)</label><input id="c-mail" type="email" maxlength="60" autocomplete="off"></div>
-        <div><label>Niveau actuel *</label>
-          <select id="c-level">
-            <option value="">— Choisir —</option>
-            <option>Bac+2</option><option>Licence</option><option>Salarié</option><option>Parent</option>
-          </select>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn btn-submit" onclick="submitLead()">Valider mon Pass Foire</button>
-        <button class="btn btn-skip" onclick="skipLead()">Non merci, terminer sans laisser mes contacts</button>
-      </div>
-      <div class="err" id="form-err"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ÉCRAN 4 : ESPACE STAND ============ -->
-<section class="screen" id="s-stand">
-  <div class="stand-wrap" id="stand-body"></div>
-</section>
-
-<div class="toast" id="toast"></div>
-<div class="demo-badge">▶ DÉMO AUTOMATIQUE</div>
+:root{--n:#0A1B55;--b:#1B3A9A;--r:#C8102E;--y:#FFD24A;--c:#F4F7FD;--t:#1c2340;--m:#55618a}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:Poppins,system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;color:#fff;min-height:100vh;position:relative;overflow-x:hidden;background:radial-gradient(circle at 80% 10%,#2d54c7 0,transparent 45%),linear-gradient(160deg,var(--n),var(--b)) fixed}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:26vh;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200'%3E%3Cg fill='white' fill-opacity='.05'%3E%3Crect x='20' y='90' width='60' height='110'/%3E%3Crect x='100' y='40' width='80' height='160'/%3E%3Crect x='200' y='110' width='50' height='90'/%3E%3Crect x='270' y='20' width='110' height='180'/%3E%3Crect x='400' y='80' width='70' height='120'/%3E%3Crect x='490' y='50' width='90' height='150'/%3E%3Crect x='600' y='100' width='60' height='100'/%3E%3Crect x='680' y='60' width='100' height='140'/%3E%3C/g%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+#v{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(16px,3vw,40px);text-align:center;gap:clamp(14px,2.2vh,24px);animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.top{display:flex;align-items:center;gap:14px;text-align:left}
+.top b{display:block;font-size:clamp(16px,2vw,24px);font-weight:800;letter-spacing:.01em}
+.top span{font-size:clamp(12px,1.4vw,16px);opacity:.85}
+.logo{width:clamp(64px,9vw,110px);aspect-ratio:1;background:#fff;border-radius:50%;padding:5px;object-fit:contain;cursor:pointer;box-shadow:0 6px 20px #0005}
+h1{font-size:clamp(34px,6.6vw,84px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--y);box-shadow:inset 0 -.14em 0 var(--r)}
+h2{font-size:clamp(22px,3.8vw,44px);font-weight:800;line-height:1.12}
+.sub{font-size:clamp(16px,2.1vw,24px);opacity:.93;max-width:32em;line-height:1.45}
+.btn{min-height:56px;border:0;border-radius:60px;padding:.7em 1.8em;font:inherit;font-size:clamp(18px,2.4vw,28px);font-weight:700;color:#fff;background:var(--r);cursor:pointer;box-shadow:0 10px 26px #0007;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--y);outline-offset:3px}
+.pulse{animation:pl 1.9s infinite}@keyframes pl{50%{transform:scale(1.05)}}
+.ghost{background:transparent;border:2px solid #fff9;box-shadow:none;font-size:clamp(15px,1.8vw,20px);font-weight:600;padding:.5em 1.3em;min-height:48px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,26px);width:min(1000px,100%)}
+.opt{background:#fff;color:var(--n);border:0;border-bottom:7px solid var(--y);border-radius:22px;padding:clamp(18px,3vw,40px) 16px;font:inherit;font-size:clamp(17px,2.4vw,28px);font-weight:700;line-height:1.25;cursor:pointer;box-shadow:0 10px 28px #0005;transition:.15s}
+.opt:hover,.opt:active{background:var(--y);transform:translateY(-4px)}
+.opt span{display:grid;place-items:center;width:1.9em;height:1.9em;margin:0 auto .45em;border-radius:50%;background:var(--c);font-size:1.7em}
+.bar{width:min(520px,80%);height:10px;background:#fff3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--y);border-radius:9px;transition:width .4s}
+.mq{width:100%;overflow:hidden;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:inline-block;animation:mq 45s linear infinite}
+.mq b{display:inline-block;margin:0 6px;padding:.45em 1.1em;border-radius:30px;background:#ffffff1f;border:1px solid #fff3;font-size:clamp(14px,1.7vw,20px);font-weight:600}
+@keyframes mq{to{transform:translateX(-50%)}}
+.card{background:#fff;color:var(--t);border-radius:26px;padding:clamp(18px,3vw,34px);width:min(800px,100%);text-align:left;box-shadow:0 18px 50px #0007;display:grid;gap:14px;border-top:8px solid var(--r)}
+.card h2{color:var(--b)}
+.card small{color:var(--m);font-size:clamp(13px,1.5vw,16px)}
+.card p,.card li{font-size:clamp(15px,1.8vw,20px);line-height:1.45}
+.tl{list-style:none;display:grid;gap:0;margin:4px 0 4px 8px;border-left:3px solid #c9d3ee}
+.tl li{position:relative;padding:4px 0 14px 22px;display:grid}
+.tl li::before{content:"";position:absolute;left:-10px;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--b)}
+.tl li.on::before{background:var(--r);border-color:var(--r)}
+.tl b{color:var(--n)}.tl li.on b{color:var(--r);font-size:1.15em}
+.tl span{color:var(--m)}
+.frein{background:var(--c);border-left:6px solid var(--b);border-radius:14px;padding:12px 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+label{display:grid;gap:4px;font-weight:700;font-size:clamp(14px,1.6vw,17px)}
+input[type=text],input[type=tel],input[type=email],input[type=password],select{min-height:52px;padding:.6em .9em;border:2px solid #c9d3ee;border-radius:12px;font:inherit;font-size:clamp(16px,2vw,21px);color:var(--n);background:#fff;width:100%}
+.ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;background:var(--c);padding:12px;border-radius:12px}
+.ck input{width:28px;height:28px;flex:none;margin-top:2px}
+.ft{font-size:clamp(12px,1.4vw,15px);opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.4vw,15px)}
+td,th{padding:7px 8px;border-bottom:1px solid #dde3f3;text-align:left;vertical-align:top}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips div{background:var(--c);border-radius:14px;padding:10px 16px}
+.chips b{display:block;font-size:1.8em;color:var(--b)}
+.err{color:var(--r);font-weight:700;min-height:1.3em}
+.hook{min-height:1.6em;font-size:clamp(19px,2.8vw,32px);font-weight:700;color:var(--y);animation:hk 4s linear infinite}
+@keyframes hk{0%{opacity:0;transform:translateY(8px)}12%,85%{opacity:1;transform:none}100%{opacity:0}}
+.go{position:relative}.go::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--y);animation:rg 1.9s infinite;pointer-events:none}
+@keyframes rg{to{transform:scale(1.35);opacity:0}}
+.hand{font-size:clamp(16px,2vw,22px);font-weight:600;animation:bn 1.2s ease-in-out infinite}
+@keyframes bn{50%{transform:translateY(-8px)}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9;max-width:min(92vw,820px);background:var(--y);color:var(--n);font-weight:700;font-size:clamp(16px,2.1vw,26px);line-height:1.3;padding:.7em 1.3em;border-radius:40px;box-shadow:0 10px 30px #0008;text-align:center;animation:ts 3.2s both}
+@keyframes ts{0%{opacity:0;top:-10px}10%,85%{opacity:1;top:14px}100%{opacity:0}}
+canvas{display:block;touch-action:none;border-radius:22px;box-shadow:0 14px 40px #0008;max-width:100%}
+.gh{font-size:clamp(14px,1.8vw,19px);font-weight:600;opacity:.95}
+.obj{width:min(520px,86%);display:grid;gap:6px;font-size:clamp(13px,1.6vw,17px);font-weight:600}
+.qr{display:none;align-items:center;gap:12px;background:#fff;color:var(--n);border-radius:16px;padding:8px 14px;font-weight:600;font-size:clamp(12px,1.5vw,16px)}.qr img{width:clamp(70px,10vmin,110px)}
+.demo-badge{position:fixed;top:14px;left:14px;z-index:9;background:var(--r);color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;padding:.5em 1em;border-radius:30px;display:none}body.demo .demo-badge{display:block}
+.card.wide{width:min(1000px,100%)}.card h3{color:var(--b);font-size:1.05em;margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.br{display:flex;align-items:center;gap:10px;font-size:14px;margin:6px 0}.br .l{flex:0 0 45%}.br .t{flex:1;height:12px;background:#dde3f3;border-radius:9px;overflow:hidden}.br .t i{display:block;height:100%;background:var(--b)}.br b{width:3ch;text-align:right}
+.sm{min-height:36px;padding:.3em .9em;font:inherit;font-size:14px;font-weight:600;border:2px solid var(--b);color:var(--b);background:transparent;border-radius:20px;cursor:pointer}.sm.x{border-color:var(--r);color:var(--r)}
+#print-fiche{display:none}
+@media print{body{background:#fff!important}body::after{display:none}body>*{display:none!important}#print-fiche{display:block!important;position:static;color:#111;font-family:Arial,sans-serif}#print-fiche h1{color:#1B3A9A;border-bottom:3px solid #FFD24A;padding-bottom:6px}#print-fiche h2{color:#1B3A9A;font-size:18px;margin:16px 0 4px}}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.staff{position:fixed;right:12px;bottom:10px;display:flex;gap:8px;z-index:3}.staff .btn{min-height:34px;font-size:13px;padding:.3em .9em;opacity:.6}.staff .btn:hover{opacity:1}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+@media(max-height:820px){#v{gap:10px;padding:12px}.card{gap:8px;padding:16px 24px}.tl li{padding-bottom:6px}.card h2{font-size:clamp(22px,3vw,32px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main id="v" aria-live="polite"></main>
+<div class="demo-badge">▶ DÉMO · touche l’écran pour jouer</div>
 <div id="print-fiche"></div>
-
 <script>
-/* ================================================================
-   CONFIG — à adapter par l'équipe avant samedi matin
-================================================================ */
-let STAND_PIN      = "ESIG2026";      // code PIN de l'espace stand (modifiable dans ⚙️ Paramètres)
-let STAND_WHATSAPP = "";              // numéro WhatsApp du stand ESIG, ex: "22890000000" (vide = copie le message)
-let RESET_DELAY    = 12000;           // ms avant réinitialisation auto de l'écran résultat
-let OBJ_TARGET     = 20;              // objectif de contacts par jour (modifiable dans ⚙️ Paramètres)
-
-/* ================================================================
-   DONNÉES — 17 Masters ESIG (confirmés par le stand)
-================================================================ */
-const MASTERS = [
-  {id:1,  pole:1, emoji:"💻", name:"Programmation et logiciels sûrs"},
-  {id:2,  pole:1, emoji:"🛡️", name:"Expert cybersécurité"},
-  {id:3,  pole:1, emoji:"🛒", name:"Marketing digital et e-Commerce"},
-  {id:4,  pole:2, emoji:"⚙️", name:"Automatique approfondie"},
-  {id:5,  pole:2, emoji:"📡", name:"Électronique radio fréquence et télécommunication"},
-  {id:6,  pole:2, emoji:"⚡", name:"Électrotechnique"},
-  {id:7,  pole:2, emoji:"☀️", name:"Énergies renouvelables et efficacités énergétiques"},
-  {id:8,  pole:2, emoji:"🏭", name:"Conception mécanique - Génie industriel"},
-  {id:9,  pole:2, emoji:"🏗️", name:"Gestion de la production industrielle"},
-  {id:10, pole:2, emoji:"🚢", name:"Ingénierie logistique et transport"},
-  {id:11, pole:3, emoji:"👥", name:"Gestion des ressources humaines"},
-  {id:12, pole:3, emoji:"📊", name:"Comptabilité contrôle audit"},
-  {id:13, pole:3, emoji:"🧾", name:"Comptabilité - Fiscalité"},
-  {id:14, pole:3, emoji:"📣", name:"Marketing généraliste"},
-  {id:15, pole:3, emoji:"🏦", name:"Assurance - Finance - Banque"},
-  {id:16, pole:3, emoji:"🌍", name:"Management et commerce international"},
-  {id:17, pole:3, emoji:"🌾", name:"Agrobusiness management"},
+// ---- Réglages ----
+let CFG={pin:'2026',wa:'',obj:20};try{Object.assign(CFG,JSON.parse(localStorage.getItem('esig_cfg'))||{})}catch(e){}   // modifiables dans l'Espace ESIG
+const TEL='+228 22 71 17 17 · +228 93 03 33 51 · +228 79 98 85 85';
+const LOGO='data:image/jpeg;base64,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';
+const RENTREE='14 décembre 2026';
+// Masters ESIG (liste de l'équipe du stand + 2 vus sur les affiches). p = profil affiché. Pour en ajouter : une ligne ici + une feuille dans TREE.
+const M=[
+ {n:'Programmation et Logiciels Sûrs',e:'💻',p:['Le Codeur','Tu aimes créer des logiciels qui marchent.']},
+ {n:'Expert Cyber Sécurité',e:'🛡️',p:['Le Gardien du Numérique','Tu veux protéger les systèmes et les données.']},
+ {n:'Automatique Approfondie',e:'🤖',p:['L’Ingénieur Inventif','Tu aimes automatiser et faire travailler les machines.']},
+ {n:'Électronique, Radio Fréquence & Télécommunication',e:'📡',p:['Le Connecteur','Tu veux relier les gens par les réseaux et les ondes.']},
+ {n:'Électrotechnique',e:'⚡',p:['Le Maître du Courant','Tu veux maîtriser l’électricité et ses installations.']},
+ {n:'Énergies Renouvelables & Efficacité Énergétique',e:'☀️',p:['L’Éclaireur','Tu veux un impact concret sur l’énergie de demain.']},
+ {n:'Conception Mécanique · Génie Industriel',e:'⚙️',p:['Le Concepteur','Tu aimes imaginer et dessiner des machines.']},
+ {n:'Gestion de la Production Industrielle',e:'🏭',p:['Le Bâtisseur Industriel','Tu veux faire tourner la production.']},
+ {n:'Gestion des Ressources Humaines',e:'👥',p:['Le Stratège des Talents','Tu sais fédérer et faire grandir les équipes.']},
+ {n:'Comptabilité · Contrôle · Audit',e:'🔍',p:['L’Analyste','Tu aimes la rigueur et les chiffres justes.']},
+ {n:'Comptabilité · Fiscalité',e:'🧾',p:['Le Gardien des Règles','Tu fais respecter ce qui est juste et cadré.']},
+ {n:'Ingénierie Logistique & Transport',e:'🚚',p:['Le Chef d’Orchestre','Tu fais circuler les flux sans temps mort.']},
+ {n:'Marketing Généraliste',e:'📈',p:['Le Stratège de Marque','Tu sais faire connaître et faire aimer une marque.']},
+ {n:'Marketing Digital & E-commerce',e:'📱',p:['Le Créatif Digital','Tu veux toucher et convaincre un large public.']},
+ {n:'Assurance · Finance · Banque',e:'🏦',p:['Le Gestionnaire de Valeur','Tu sais faire fructifier et protéger l’argent.']},
+ {n:'Management & Commerce International',e:'🌐',p:['L’Explorateur International','Tu vois grand, au-delà des frontières.']},
+ {n:'Agrobusiness Management',e:'🌾',p:['Le Semeur d’Avenir','Tu crois à la valeur de la terre et des produits d’ici.']},
+ {n:'Journalisme, Média & Réseaux Sociaux',e:'🎙️',p:['Le Conteur','Tu sais informer et raconter.']},
+ {n:'Droit : Marchés Publics',e:'⚖️',p:['Le Gardien de la Loi','Tu veux des marchés publics justes et transparents.']}
 ];
-
-const POLES = {
-  1:{label:"Numérique, Cybersécurité & Digital", profile:"Le Stratège Digital"},
-  2:{label:"Génie, Industrie, Énergie & Logistique", profile:"L'Ingénieur Industriel"},
-  3:{label:"Gestion, Finance, Commerce & Agrobusiness", profile:"L'Architecte du Business"},
-};
-
-/* Chaque option de duel donne des points à certains Masters.
-   Format : [idMaster, points] */
-const DUELS = [
-  { tag:"Duel 1 — Le numérique",
-    q:"Tu préfères…",
-    a:{ e:"🛡️", t:"Sécuriser un système informatique", pts:[[2,3],[1,1],[3,1],[5,1]] },
-    b:{ e:"📣", t:"Piloter une campagne digitale",   pts:[[3,3],[14,2],[2,1],[10,1],[17,1]] } },
-  { tag:"Duel 2 — L'industrie",
-    q:"Tu préfères…",
-    a:{ e:"☀️", t:"Optimiser l'énergie d'une usine", pts:[[7,3],[6,2],[9,1],[4,2],[8,1]] },
-    b:{ e:"🚢", t:"Gérer la logistique d'un port",   pts:[[10,3],[9,2],[16,1],[17,1],[6,1],[7,1],[13,1]] } },
-  { tag:"Duel 3 — Le business",
-    q:"Tu préfères…",
-    a:{ e:"📊", t:"Auditer les comptes d'une entreprise", pts:[[12,3],[13,2],[15,2]] },
-    b:{ e:"👥", t:"Manager une équipe de 20 personnes",   pts:[[11,3],[16,2],[14,1],[17,1]] } },
-  { tag:"Duel 4 — La technique",
-    q:"Tu préfères…",
-    a:{ e:"🏭", t:"Concevoir une machine industrielle", pts:[[8,3],[4,2],[9,1],[6,1]] },
-    b:{ e:"💻", t:"Développer un logiciel",            pts:[[1,3],[2,1],[3,1],[5,1]] } },
-  { tag:"Duel 5 — L'international",
-    q:"Tu préfères…",
-    a:{ e:"🌍", t:"Vendre à l'international",   pts:[[16,3],[14,2],[17,1],[11,1],[12,1],[13,1],[15,1]] },
-    b:{ e:"🔐", t:"Protéger les données des clients", pts:[[2,3],[1,2],[5,2],[15,1]] } },
+// Arbre des portes : chaque porte rapproche du master. Nombre = index dans M.
+const O=(e,t,c)=>[e,t,c],N=(q,a,b)=>({q,o:[a,b]});
+const TREE=N('Ce qui t’attire le plus…',
+ O('🔧','Les machines, la technologie et l’énergie',N('Ton univers…',
+  O('💻','Le numérique et les réseaux',N('Tu préfères…',
+   O('🛡️','Coder et protéger des systèmes',N('Ton défi favori…',O('💻','Créer des logiciels fiables',0),O('🛡️','Déjouer les pirates',1))),
+   O('📡','Les ondes et les télécoms',3))),
+  O('🏭','L’industrie, l’énergie et la terre',N('Tu te vois plutôt…',
+   O('🌱','Dans l’énergie et la terre',N('Ton terrain…',O('🌾','Les récoltes et les produits d’ici',16),
+    O('⚡','L’électricité et l’énergie',N('Ce qui te motive…',O('☀️','Le solaire et l’éolien',5),O('🔌','Les installations électriques',4))))),
+   O('⚙️','Les machines et la production',N('Ton rôle idéal…',
+    O('📐','Concevoir des machines',N('Plutôt…',O('🤖','Automatiser avec des robots',2),O('🔩','Concevoir pièces et équipements',6))),
+    O('📦','Organiser la production et les flux',N('Ta mission…',O('🏭','Faire tourner l’usine',7),O('🚚','Faire circuler marchandises et transports',11))))))))),
+ O('💼','Les gens, l’argent et les entreprises',N('Ton style…',
+  O('📊','Les chiffres, l’argent et les règles',N('Tu es plutôt…',
+   O('🔍','Vérifier et contrôler',N('Ta force…',O('🧮','Contrôle et audit',9),O('🧾','Impôts et fiscalité',10))),
+   O('💰','Gérer l’argent et la loi',N('Ton domaine…',O('🏦','Banque, assurance et finance',14),O('⚖️','Marchés publics et droit',18))))),
+  O('🗣️','Les gens, les marques et la communication',N('Ton talent…',
+   O('👥','Gérer et motiver des équipes',8),
+   O('📣','Convaincre et communiquer',N('Tu vises…',
+    O('📱','Le digital et les médias',N('Ton format…',O('🛒','Vendre en ligne',13),O('🎙️','Informer et raconter',17))),
+    O('🌐','Le commerce et les marques',N('Ton champ…',O('📈','Les marques et les clients',12),O('🌍','Les échanges avec d’autres pays',15))))))))));
+const CP=['Excellent choix !','Bravo, belle intuition !','Super ! Tu sais ce que tu veux.','Très bien joué !','Génial, ça te ressemble bien !','Magnifique choix !','Top ! Tu avances vite.','Bien vu ! Continue comme ça.','J’adore ta façon de choisir !','Quel instinct ! Continue !','Superbe ! Tu es sur la bonne voie.','Bravo, c’est un très bon choix !'];
+const FR=[
+ ['💰','Le coût','Les frais et les modalités de paiement sont à confirmer par l’ESIG. Ton conseiller te les donne au rappel.','Merci pour ta franchise ! Se poser la question du budget, c’est réfléchir comme un vrai décideur.'],
+ ['⏳','Le temps / mon emploi','Les horaires et le rythme (soir, week-end) sont à confirmer par l’ESIG. Ton conseiller cherche avec toi la formule qui va avec ton travail.','Bien vu ! Penser à gérer son temps et son travail, c’est une réflexion très mûre.'],
+ ['📍','La distance','Les possibilités de suivi à distance sont à confirmer par l’ESIG. Ton conseiller te répond au rappel.','Bonne remarque ! Tu es quelqu’un de réaliste, et c’est une qualité.'],
+ ['🤔','Je ne sais pas quelle filière','Normal. Au rappel, un conseiller t’oriente, et tu peux écouter les témoignages d’anciens.','Pas de souci ! Douter, c’est normal, et c’est même intelligent. On est là pour t’aider.']
 ];
+const ATOUTS=['🌍 Un réseau international','💼 Des partenariats avec des entreprises','🤝 Des relations qui comptent pour ton emploi','🎓 Des témoignages d’anciens à écouter'];
 
-const FRICS = [
-  { id:"budget",   e:"💰", label:"Budget / Financement",
-    answer:"L'ESIG accompagne les financements et les bourses. Parle-en à l'équipe : plusieurs voies d'aide existent pour les Master (dispositifs de financement des études supérieures, bourses d'excellence). <b>Montant exact : à confirmer par l'ESIG.</b>" },
-  { id:"temps",    e:"⏰", label:"Temps / Compatibilité emploi",
-    answer:"Le Master ESIG propose des formats pensés pour concilier travail et études (cours, TP et projets organisés pour rester compatibles avec une activité professionnelle). L'équipe du stand peut te détailler les modalités exactes. <b>Horaires précis : à confirmer par l'ESIG.</b>" },
-  { id:"distance", e:"📍", label:"Distance géographique",
-    answer:"Renseigne-toi auprès du stand sur les modalités de distance (présentiel, hybride, accompagnement). L'ESIG dispose d'un réseau international qui peut aussi ouvrir des perspectives de mobilité professionnelle. <b>Modalités exactes : à confirmer par l'ESIG.</b>" },
-  { id:"doutes",   e:"🤔", label:"Hésitation sur les débouchés",
-    answer:"C'est précisément pour ça que ce jeu existe : ton Master est choisi selon tes affinités, pas au hasard. L'ESIG met en avant son insertion professionnelle, ses partenariats entreprises et les témoignages d'anciens. Demande ta fiche Master détaillée pour voir les débouchés concrets. <b>Taux d'insertion chiffré : à confirmer par l'ESIG.</b>" },
-];
+// ---- Stockage local (marche sans Internet) ----
+const K='esig_master_v1';let mem=null;
+const db=()=>{try{const x=JSON.parse(localStorage.getItem(K));if(x)return x}catch(e){}return mem||{p:0,l:[],fr:{},ms:{},h:{}}};
+const save=d=>{mem=d;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=s=>document.querySelector(s),V=$('#v');
+const HK=['Quel master est fait pour toi ?','Une carte personnalisée en 90 secondes','Le temps ? L’argent ? Pose ton frein, on te répond','Viens voir, ça ne prend qu’un instant !','Quelques portes · 1 master qui te correspond'];
+let hkT;function hkRun(){clearInterval(hkT);if(!$('#hk'))return;let i=0;hkT=setInterval(()=>{const e=$('#hk');if(!e){clearInterval(hkT);return}e.textContent=HK[i=(i+1)%HK.length]},4000)}
+let S={},last=Date.now(),tmr,taps=0;
+const ft=()=>`<p class="ft">${TEL} · www.esig.tg</p>`;
+const hd=()=>`<img class="logo" src="${LOGO}" alt="Logo ESIG Global Success" onclick="tap()">`;
+function show(h){clearTimeout(tmr);last=Date.now();V.style.animation='none';V.offsetHeight;V.style.animation='';V.innerHTML=h;hkRun()}
+function tap(){if(++taps>=5){taps=0;pin()}setTimeout(()=>taps=0,3000)}
 
-/* ================================================================
-   ÉTAT & STOCKAGE (100 % offline — aucune donnée ne quitte l'appareil)
-================================================================ */
-const store = {
-  get(k,d){ try{ const v=localStorage.getItem("esig_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
-  set(k,v){ try{ localStorage.setItem("esig_"+k, JSON.stringify(v)); }catch(e){} }
-};
-function stats(){ return Object.assign({parties:0,contacts:0,frictions:{},masters:{},dates:{},dayHours:{}}, store.get("stats", {})); }
-function bumpStats(fricId, m1){
-  const s = stats();
-  s.parties=(s.parties||0)+1;
-  s.frictions=s.frictions||{}; s.masters=s.masters||{}; s.dates=s.dates||{}; s.dayHours=s.dayHours||{};
-  s.frictions[fricId] = (s.frictions[fricId]||0)+1;
-  s.masters[m1] = (s.masters[m1]||0)+1;
-  const now=new Date();
-  const dstr=now.toISOString().slice(0,10);
-  s.dates[dstr]=(s.dates[dstr]||0)+1;
-  const h=now.getHours();
-  s.dayHours[dstr]=s.dayHours[dstr]||{};
-  s.dayHours[dstr][h]=(s.dayHours[dstr][h]||0)+1;
-  store.set("stats", s);
+function home(){
+ document.body.classList.remove('demo');S={f:null,alt:[]};const n=db().p;
+ show(`<header class="top">${hd()}<div><b>ESIG Global Success</b><span>Licence · Master · BTS · Formation modulaire</span></div></header>
+ <h1 onclick="play()" style="cursor:pointer">Dans 3 ans,<br>tu seras <em>où</em> ?</h1>
+ <p class="hook" id="hk">Quel master est fait pour toi ?</p>
+ <button class="btn pulse" onclick="play()">Je joue · 90 secondes</button>
+ <p class="sub">${n>=3?`👥 ${n} visiteurs ont déjà joué · `:''}Rentrée le ${RENTREE} · Inscriptions ouvertes</p>
+ <div class="qr"><img src="qr.png" alt="QR code pour jouer sur ton téléphone" onload="this.parentNode.style.display='flex'" onerror="this.parentNode.remove()"><span>Scanne le QR code<br>pour jouer sur ton téléphone</span></div>
+ ${ft()}<div class="staff"><button class="btn ghost" id="vx" onclick="vox()">${vl()}</button><button class="btn ghost" onclick="pin()">Espace ESIG</button></div>`);armDemo();
 }
-function addContact(rec){
-  const list = store.get("contacts", []);
-  list.push(rec);
-  store.set("contacts", list);
-  const s = stats(); s.contacts = list.length; store.set("stats", s);
+function play(){try{speechSynthesis.cancel()}catch(e){}S={f:null,alt:[]};
+ show(`<p class="gh">🏃 Lis les choix, puis touche à gauche ou à droite pour déplacer le logo.</p><canvas id="gc" role="img" aria-label="Jeu : à chaque porte, choisis ta voie"></canvas>`);
+ say('C’est parti ! Touche à gauche ou à droite pour choisir ta voie !');runGame()}
+function fin(i){
+ S.f=i;const fl=x=>typeof x==='number'?M[x]:fl(x.o[0][2]);
+ S.m=M[S.mi];S.p=S.m.p;const a=S.alt.slice().reverse();S.m2=fl(a[0]);S.m3=fl(a[1]);
+ if(S.demo){result();setTimeout(()=>{if(S.demo)home()},7000);return}
+ const d=db();d.p++;d.fr=d.fr||{};d.ms=d.ms||{};d.h=d.h||{};d.fr[i]=(d.fr[i]||0)+1;d.ms[S.mi]=(d.ms[S.mi]||0)+1;
+ const t=new Date(),k=t.toISOString().slice(0,10);d.h[k]=d.h[k]||{};d.h[k][t.getHours()]=(d.h[k][t.getHours()]||0)+1;save(d);result();document.getElementById('toast')&&document.getElementById('toast').remove();cheer(FR[i][3],' Bravo ! Tu es '+S.p[0]+'. Ton master conseillé : '+S.m.n+'.',1);
 }
-
-/* Configuration persistée (modifiable depuis ⚙️ Paramètres de l'admin) */
-(function loadCfg(){
-  const c = store.get("config", {});
-  if(c.PIN) STAND_PIN = c.PIN;
-  if(c.WA !== undefined) STAND_WHATSAPP = c.WA;
-  if(c.RESET) RESET_DELAY = c.RESET * 1000;
-  if(c.OBJ) OBJ_TARGET = c.OBJ;
-})();
-
-/* ================================================================
-   NAVIGATION & HORLOGE
-================================================================ */
-let current = null; // résultat courant
-let resetTimer = null;
-
-function show(id){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  if(id!=="s-result" && resetTimer){ clearTimeout(resetTimer); resetTimer=null; }
-  document.body.classList.toggle("game-on", id==="s-game" || id==="s-result");
-  const layer=document.getElementById("chara-layer");
-  layer.innerHTML="";
-  if(id==="s-attract"){ spawnAmbient(); replayLogo(); refreshAttractInfo(); armDemo(); }
+function result(){
+ const f=FR[S.f];
+ show(`<div class="card"><div><small>Ta carte de trajectoire</small><h2>${S.p[0]}</h2><p>${S.p[1]}</p></div>
+ <ol class="tl"><li><b>Aujourd’hui</b><span>Tu as un diplôme et tu te poses des questions.</span></li>
+ <li class="on"><b>${S.m.e} ${S.m.n}</b><span>Master conseillé · rentrée le ${RENTREE}</span></li>
+ <li><b>Avec l’ESIG</b><span>Un réseau international, des partenariats avec des entreprises, des relations qui comptent pour ton emploi.</span></li></ol>
+ <p><small>Aussi pour toi : ${S.m2.n} · ${S.m3.n}</small></p>
+ <div class="frein"><b>Ton frein : ${f[1].toLowerCase()}.</b><p>${f[2]}</p></div>
+ <small>Taux d’insertion et conditions d’admission : à confirmer par l’ESIG.</small></div>
+ <button class="btn pulse" onclick="openForm()">Recevoir ma carte sur WhatsApp</button>
+ <div class="row"><button class="btn ghost" onclick="printFiche()">🖨 Imprimer ma fiche</button><button class="btn ghost" onclick="end(0)">Non merci</button></div>`);
 }
-
-/* Rejoue l'animation d'entrée du logo (image ou texte) */
-function replayLogo(){
-  ["brand-logo","brand-text"].forEach(id=>{
-    const el=document.getElementById(id); if(!el) return;
-    el.classList.remove("bye");
-    el.style.animation="none"; void el.offsetWidth; el.style.animation="";
-  });
+function openForm(){
+ show(`<div class="card"><h2>Ta carte arrive sur WhatsApp</h2>
+ <p>Un conseiller ESIG te rappelle pour parler du master <b>${S.m.n}</b>.</p>
+ <label>Prénom<input type="text" id="fn" autocomplete="off" oninput="chk()"></label>
+ <label>Numéro WhatsApp<input type="tel" id="fw" placeholder="ex. 90 00 00 00" autocomplete="off" oninput="chk()"></label>
+ <label>Email (facultatif)<input type="email" id="fe" autocomplete="off"></label>
+ <label>Ton diplôme actuel<select id="fd"><option>Bac+2 / BTS</option><option>Licence</option><option>Master</option><option>Autre</option></select></label>
+ <label class="ck"><input type="checkbox" id="fc" onchange="chk()"><span>J’accepte que l’ESIG Global Success garde mon prénom, mon numéro, mon email et mon diplôme pour me recontacter (WhatsApp, appel, email) au sujet des masters. Aucun autre usage.</span></label>
+ <p class="err" id="er"></p></div>
+ <div class="row"><button class="btn" id="sb" disabled onclick="send()">Envoyer</button><button class="btn ghost" onclick="end(0)">Annuler</button></div>`);
+}
+const dg=s=>s.replace(/\D/g,'');
+function chk(){$('#sb').disabled=!($('#fn').value.trim()&&dg($('#fw').value).length>=8&&$('#fc').checked)}
+function send(){
+ const d=db();
+ d.l.push({iso:new Date().toISOString(),t:new Date().toLocaleString('fr-FR'),n:$('#fn').value.trim(),w:$('#fw').value.trim(),e:$('#fe').value.trim(),d:$('#fd').value,m:S.m.n,f:FR[S.f][1],p:S.p[0]});
+ save(d);S.first=$('#fn').value.trim();end(1,S.first);
+}
+function end(ok,n){
+ show(`${hd()}<h1>${ok?'Merci '+esc(n)+' !':'À bientôt !'}</h1>
+ <p class="sub">${ok?'Ta carte arrive sur WhatsApp et un conseiller ESIG te rappelle.':'Retrouve-nous sur le stand ou sur www.esig.tg.'}</p>
+ <p class="sub">Rentrée le ${RENTREE} · Build your future</p>${ok?'<div class="row"><button class="btn" onclick="sendRecap()">Envoyer mon récap sur WhatsApp</button><button class="btn ghost" onclick="home()">Terminer</button></div>':''}${ft()}`);
+ if(ok)say('Merci '+n+' ! Un conseiller ESIG te rappelle bientôt.');tmr=setTimeout(home,ok?25000:9000);
 }
 
-/* Bulle de dialogue de la mascotte (effet machine à écrire) */
-let typeTimer = null;
-function setBubble(text){
-  const el = document.getElementById("bubble-text");
-  clearInterval(typeTimer);
-  el.textContent = "";
-  let i = 0;
-  typeTimer = setInterval(()=>{
-    el.textContent = text.slice(0, ++i);
-    if(i>=text.length) clearInterval(typeTimer);
-  }, 22);
+// ---- Espace ESIG ----
+function pin(){
+ show(`<div class="card"><h2>Espace ESIG</h2><label>Code<input type="password" id="pn" inputmode="numeric" onkeydown="if(event.key==='Enter')adm()"></label><p class="err" id="er"></p></div>
+ <div class="row"><button class="btn" onclick="adm()">Entrer</button><button class="btn ghost" onclick="home()">Retour</button></div>`);
+ $('#pn').focus();
 }
-
-setInterval(()=>{
-  const d=new Date();
-  document.getElementById("clock").textContent =
-    d.toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"2-digit"})+" "+
-    d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-},1000);
-
-/* Marquee : 17 masters en boucle */
-(function(){
-  const half = MASTERS.map(m=>`<span class="chip"><b>M${m.id}</b> ${m.emoji} · ${m.name}</span>`).join("");
-  document.getElementById("marquee").innerHTML = half + half;
-})();
-
-/* ================================================================
-   PREUVE SOCIALE + OBJECTIF DU JOUR (écran d'accueil)
-================================================================ */
-function refreshAttractInfo(){
-  const s = stats();
-  const contacts = store.get("contacts", []);
-  const today = new Date().toISOString().slice(0,10);
-  const todayContacts = contacts.filter(c=>String(c.date).startsWith(today)).length;
-
-  // preuve sociale : total de parties + 3 derniers Masters conseillés
-  const sp = document.getElementById("social-proof");
-  if(sp){
-    const top3 = Object.entries(s.masters).sort((a,b)=>b[1]-a[1]).slice(0,3)
-      .map(([id])=>{const m=MASTERS.find(x=>x.id==id);return m?`M${m.id} ${m.name}`:null;}).filter(Boolean);
-    sp.innerHTML =
-      `<span class="sp">👥 <b>${s.parties}</b> visiteurs ont déjà joué</span>`+
-      (top3.length? `<span class="sp last">🔥 Masters demandés : ${top3.map(esc).join(" · ")}</span>` : "");
-  }
-
-  // jauge objectif du jour
-  const box=document.getElementById("objective-box");
-  if(box){
-    document.getElementById("obj-target").textContent = OBJ_TARGET;
-    document.getElementById("obj-count").textContent = `${todayContacts} / ${OBJ_TARGET}`;
-    const pct = Math.min(100, Math.round(todayContacts/OBJ_TARGET*100));
-    document.getElementById("obj-fill").style.width = pct+"%";
-    box.classList.toggle("done", todayContacts>=OBJ_TARGET);
-  }
+const np=x=>{let n=String(x||'').replace(/\D/g,'');if(n.startsWith('00228'))n=n.slice(2);if(n.length===8)n='228'+n;return n};
+const note=t=>cheer(t,'',0,1);
+function adm(){
+ if($('#pn')&&$('#pn').value!==CFG.pin){$('#er').textContent='Code incorrect.';return}
+ const d=db(),l=d.l,td=new Date().toISOString().slice(0,10),tc=l.filter(x=>(x.iso||'').slice(0,10)===td).length;
+ const bars=(o,nm)=>{o=o||{};const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6),m=Math.max(1,...Object.values(o));
+  return e.length?e.map(([k,v])=>`<div class="br"><span class="l">${esc(nm(k))}</span><span class="t"><i style="width:${Math.round(v/m*100)}%"></i></span><b>${v}</b></div>`).join(''):'<small>Aucune donnée.</small>'};
+ show(`<div class="card wide"><h2>Espace ESIG</h2>
+ <div class="chips"><div><b>${d.p}</b>parties jouées</div><div><b>${l.length}</b>contacts (avec accord)</div><div><b>${d.p?Math.round(l.length/d.p*100):0} %</b>laissent leur contact</div><div><b>${tc} / ${CFG.obj}</b>objectif du jour</div></div>
+ <div class="two"><div><h3>Freins rencontrés</h3>${bars(d.fr,k=>FR[k][1])}</div><div><h3>Masters les plus conseillés</h3>${bars(d.ms,k=>M[k].n)}</div></div>
+ <input type="text" id="sq" placeholder="🔍 Rechercher un prénom, un numéro, un master…" oninput="fl()">
+ <div style="overflow-x:auto"><table id="ct"><tr><th>Date</th><th>Prénom</th><th>WhatsApp</th><th>Diplôme</th><th>Master</th><th>Frein</th><th></th></tr>
+ ${l.map((x,i)=>`<tr><td>${esc(x.t)}</td><td>${esc(x.n)}<br><small>${esc(x.e)}</small></td><td>${esc(x.w)}</td><td>${esc(x.d)}</td><td>${esc(x.m)}</td><td>${esc(x.f)}</td><td style="white-space:nowrap"><button class="sm" onclick="wa(${i})">WhatsApp</button> <button class="sm x" onclick="del(${i})" aria-label="Supprimer">✕</button></td></tr>`).join('')||'<tr><td colspan="7">Aucun contact pour l’instant.</td></tr>'}</table></div>
+ <h3>Réglages du stand</h3>
+ <div class="two"><label>Code de l’espace ESIG<input type="text" id="sp" value="${esc(CFG.pin)}"></label><label>WhatsApp du stand (ex. 22890000000)<input type="tel" id="sw" value="${esc(CFG.wa)}"></label></div>
+ <label>Objectif de contacts par jour<input type="text" id="so" inputmode="numeric" value="${CFG.obj}"></label></div>
+ <div class="row"><button class="btn" onclick="sv()">Enregistrer les réglages</button><button class="btn ghost" onclick="csv()">Exporter en Excel (CSV)</button><button class="btn ghost" onclick="cp()">Copier les numéros</button><button class="btn ghost" onclick="clr()">Effacer les données</button><button class="btn ghost" onclick="home()">Quitter</button></div>`);
 }
-
-/* ================================================================
-   MODE DÉMO AUTOMATIQUE (attire l'œil si personne ne joue)
-================================================================ */
-let demoTimer=null, demoPlaying=false, demoT=null;
-function armDemo(){
-  clearTimeout(demoTimer);
-  if(demoPlaying) return;
-  demoTimer=setTimeout(startDemo, 60000); // 60 s d'inactivité sur l'accueil
+function fl(){const q=$('#sq').value.toLowerCase();document.querySelectorAll('#ct tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})}
+function del(i){const d=db(),x=d.l[i];if(x&&confirm('Supprimer le contact de '+x.n+' ?')){d.l.splice(i,1);save(d);adm()}}
+function cp(){const l=db().l;if(!l.length){note('Aucun contact à copier.');return}try{navigator.clipboard.writeText(l.map(x=>np(x.w)).join('\n')).catch(()=>{})}catch(e){}note(l.length+' numéro(s) copié(s).')}
+function sv(){const p=$('#sp').value.trim(),o=parseInt($('#so').value,10);if(!p){note('Le code ne peut pas être vide.');return}
+ CFG={pin:p,wa:$('#sw').value.replace(/\D/g,''),obj:isNaN(o)?20:Math.min(500,Math.max(1,o))};try{localStorage.setItem('esig_cfg',JSON.stringify(CFG))}catch(e){}note('Réglages enregistrés.')}
+function wa(i){
+ const x=db().l[i],t=`Bonjour ${x.n}, ici l’ESIG Global Success. Suite à ton passage à notre stand, voici ton résultat : ${x.p}, master conseillé : ${x.m}. Rentrée le ${RENTREE}. Un conseiller te rappelle pour t’aider à t’inscrire. Infos : www.esig.tg`;
+ window.open('https://wa.me/'+np(x.w)+'?text='+encodeURIComponent(t),'_blank');
 }
-function cancelDemo(){
-  clearTimeout(demoTimer); demoTimer=null;
-  if(demoPlaying){
-    demoPlaying=false; clearTimeout(demoT);
-    document.body.classList.remove("demo");
-    show("s-attract");
-  }
-}
-function startDemo(){
-  if(demoPlaying) return;
-  demoPlaying=true;
-  document.body.classList.add("demo");
-  startGame();
-  demoTick();
-}
-function demoTick(){
-  if(!demoPlaying) return;
-  if(document.getElementById("s-result").classList.contains("active")){
-    demoT=setTimeout(exitDemo, 7000); // laisse admirer le résultat fictif
-    return;
-  }
-  if(!document.getElementById("s-game").classList.contains("active")){ exitDemo(); return; }
-  const els=[...document.querySelectorAll("#duel .choice:not([disabled]), #opts .opt:not([disabled])")];
-  if(els.length){ els[Math.floor(Math.random()*els.length)].click(); }
-  demoT=setTimeout(demoTick, 1500);
-}
-function exitDemo(){
-  demoPlaying=false; clearTimeout(demoT); clearTimeout(demoTimer);
-  document.body.classList.remove("demo");
-  show("s-attract");
-  armDemo();
-}
-// tout contact utilisateur interrompt la démo et la replanifie plus tard
-document.addEventListener("pointerdown",cancelDemo,{passive:true});
-
-/* ================================================================
-   JEU
-================================================================ */
-let qIndex = 0, scores = {}, chosenFrics = null, inputLock = false;
-const FORM_HTML = document.getElementById("consentForm").innerHTML; // sauvegarde pour rejouer après un envoi
-
-function startGame(){
-  qIndex = 0; scores = {}; chosenFrics = null; inputLock = false;
-  current = null;
-  const f = document.getElementById("consentForm");
-  f.innerHTML = FORM_HTML;          // restaure le formulaire complet ( champs + case )
-  f.style.display = "block";
-  document.getElementById("form-err").textContent = "";
-  document.getElementById("c-check").checked = false;
-  ["c-first","c-wapp","c-mail"].forEach(id=>document.getElementById(id).value="");
-  document.getElementById("c-level").value="";
-  show("s-game");
-  renderQuestion();
-}
-
-function renderQuestion(){
-  const total = DUELS.length + 1; // 5 duels + 1 question de frein
-  document.getElementById("progbar").style.width = (qIndex/total*100)+"%";
-  document.getElementById("qtag").textContent = `Question ${qIndex+1} / ${total}`;
-
-  if(qIndex < DUELS.length){
-    setBubble(`Duel ${qIndex+1} sur ${DUELS.length} — choisis A ou B !`);
-    const d = DUELS[qIndex];
-    document.getElementById("qtext").textContent = d.q;
-    const duel = document.getElementById("duel");
-    duel.style.display="flex"; document.getElementById("opts").style.display="none";
-    duel.innerHTML = "";
-    [["a",d.a],["b",d.b]].forEach(([k,opt],i)=>{
-      const btn=document.createElement("button");
-      btn.className="choice anim";
-      btn.style.animationDelay=(i*0.12)+"s";
-      btn.style.setProperty("--td",(Math.random()*2.4)+"s");
-      btn.innerHTML=`<span class="k">${k==="a"?"A":"B"} — Choisis</span>${opt.e?opt.e+" ":""}${opt.t}`;
-      btn.onclick=(e)=>answerDuel(opt.pts, k, e.currentTarget, e.clientX, e.clientY);
-      duel.appendChild(btn);
-    });
-  } else {
-    document.getElementById("qtext").textContent = "Dernière question : qu'est-ce qui te retient aujourd'hui de faire un Master ?";
-    const duel = document.getElementById("duel"); duel.style.display="none";
-    const opts = document.getElementById("opts"); opts.style.display="flex"; opts.innerHTML="";
-    setBubble("Dernier choix : ton frein principal !");
-    FRICS.forEach((f,i)=>{
-      const b=document.createElement("button");
-      b.className="opt anim"; b.style.animationDelay=(i*0.08)+"s"; b.style.setProperty("--td",(Math.random()*2.4)+"s"); b.textContent=`${f.e} ${f.label}`;
-      b.onclick=(e)=>answerFric(f, e.clientX, e.clientY);
-      opts.appendChild(b);
-    });
-  }
-}
-
-function answerDuel(pts, side, btn, x, y){
-  if(inputLock) return; inputLock = true;   // bloque le double-clic / second choix
-  document.querySelectorAll("#duel .choice").forEach(b=>b.disabled=true);
-  if(btn){ btn.classList.add(side==="a"?"picked-a":"picked-b"); }
-  spawnReact(x||mouseX, y||mouseY);
-  pts.forEach(([id,p])=> scores[id]=(scores[id]||0)+p);
-  setTimeout(()=>{ qIndex++; inputLock=false; renderQuestion(); }, 320);
-}
-
-function answerFric(f, x, y){
-  if(inputLock) return; inputLock = true;
-  document.querySelectorAll("#opts .opt").forEach(b=>b.disabled=true);
-  chosenFrics = f;
-  spawnReact(x||mouseX, y||mouseY);
-  confettiBurst();
-  setTimeout(showResult, 250);
-}
-
-/* ================================================================
-   RÉSULTAT
-================================================================ */
-function showResult(){
-  const ranked = MASTERS.map(m=>({m, s:scores[m.id]||0}))
-                        .sort((x,y)=>y.s-x.s || x.m.id-y.m.id);
-  const m1 = ranked[0].m, m2 = ranked[1].m;
-  const pole = POLES[m1.pole];
-  const poleMates = MASTERS.filter(m=>m.pole===m1.pole).map(m=>`${m.emoji} ${m.name}`).join(" · ");
-
-  current = { master1:m1.id, master2:m2.id, profile:pole.profile, fric:chosenFrics.id, fricLabel:chosenFrics.label };
-  bumpStats(chosenFrics.id, m1.id);
-
-  document.getElementById("r-profile").textContent = pole.profile;
-  document.getElementById("r-master1").textContent = `Master ${m1.id} ${m1.emoji} — ${m1.name}`;
-  document.getElementById("r-master2").textContent = `Master ${m2.id} ${m2.emoji} — ${m2.name}`;
-  document.getElementById("r-why").innerHTML =
-    `Tes choix te placent dans le <b>pôle « ${pole.label} »</b> : ${poleMates}. `+
-    `Ton premier choix est le <b>Master ${m1.id} — ${m1.name}</b>.`;
-  document.getElementById("r-fric").textContent = chosenFrics.label;
-  document.getElementById("r-fric-answer").innerHTML = chosenFrics.answer;
-
-  // Barres d'affinités animées (top 5 Masters)
-  const top5 = ranked.slice(0,5);
-  const maxS = Math.max(...top5.map(r=>r.s), 1);
-  document.getElementById("aff-bars").innerHTML = top5.map(r=>`
-    <div class="affbar">
-      <div class="nm" title="${r.m.name}">M${r.m.id} ${r.m.emoji} · ${r.m.name}</div>
-      <div class="tr"><div class="fl" data-w="${Math.round(r.s/maxS*100)}"></div></div>
-      <div class="vl">${r.s}</div>
-    </div>`).join("");
-
-  document.getElementById("progbar").style.width = "100%";
-  document.getElementById("qtag").textContent = "";
-
-  show("s-result");
-  setBubble("Bravo ! Voici ton Master conseillé.");
-  // déclenche les barres après l'animation d'entrée des cartes
-  setTimeout(()=>{
-    document.querySelectorAll("#aff-bars .fl").forEach(f=>f.style.width=f.dataset.w+"%");
-  }, 900);
-  clearTimeout(resetTimer);
-  resetTimer = setTimeout(()=>{ show("s-attract"); }, RESET_DELAY);
-}
-
-/* ================================================================
-   CONSENTEMENT
-================================================================ */
-function waLinkFor(number, text){
-  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
-}
-function recapText(first){
-  const m1 = MASTERS.find(m=>m.id===current.master1);
-  return `Bonjour ${first||""}, suite à ton passage au stand ESIG (Foire Togo 2000), `+
-         `ton Master conseillé est : Master ${m1.id} ${m1.emoji} — ${m1.name}. `+
-         `L'équipe ESIG te recontacte très vite pour ta fiche parcours et ton avantage foire.`;
-}
-
-/* Échappe le HTML pour éviter toute injection via les champs saisis */
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-/* Injecte l'emoji du Master dans un libellé "M12 — Nom" (utile pour les anciens contacts) */
-const withEmoji = s => String(s||"").replace(/^M(\d+)/, (x,id)=>{ const m=MASTERS.find(v=>v.id==+id); return m?`M${id} ${m.emoji}`:x; });
-let pendingFirst = "";
-
-function submitLead(){
-  const err = document.getElementById("form-err");
-  const first = document.getElementById("c-first").value.trim();
-  const wapp  = document.getElementById("c-wapp").value.trim();
-  const mail  = document.getElementById("c-mail").value.trim();
-  const level = document.getElementById("c-level").value;
-  const ok    = document.getElementById("c-check").checked;
-
-  if(!ok){ err.textContent="Merci de cocher la case de consentement pour recevoir ta fiche."; return; }
-  if(!first){ err.textContent="Indique ton prénom."; return; }
-  if(!wapp){ err.textContent="Indique ton numéro WhatsApp."; return; }
-  if(!level){ err.textContent="Sélectionne ton niveau actuel."; return; }
-
-  const m1 = MASTERS.find(m=>m.id===current.master1);
-  const m2 = MASTERS.find(m=>m.id===current.master2);
-  addContact({
-    date: new Date().toISOString(),
-    prenom:first, whatsapp:wapp, email:mail, niveau:level,
-    profil:current.profile,
-    master1:`M${m1.id} ${m1.emoji} — ${m1.name}`, master2:`M${m2.id} ${m2.emoji} — ${m2.name}`,
-    fric:current.fricLabel
-  });
-
-  err.textContent="";
-  clearTimeout(resetTimer); resetTimer=null;   // ne plus quitter l'écran pendant que le visiteur lit
-  pendingFirst = first;
-  document.getElementById("consentForm").innerHTML = `
-    <h3>🎉 Bien reçu, ${esc(first)} !</h3>
-    <p class="why">Ton Pass Foire est enregistré. L'équipe ESIG te recontacte sous 48 h sur WhatsApp, puis par appel sous 72 h.<br>
-    Récap : <b>${esc(current.profile)}</b> → <b>Master ${m1.id} ${m1.emoji} — ${esc(m1.name)}</b> (second choix : Master ${m2.id} ${m2.emoji}).</p>
-    <div class="actions" style="margin-top:1.5em">
-      <button class="btn btn-submit" onclick="sendRecap()">Envoyer le récap sur WhatsApp</button>
-      <button class="btn btn-skip" onclick="goHome()">Terminer</button>
-    </div>`;
-  toast("Contact enregistré — merci !");
-  confettiBurst(2);
-  spawnReact(mouseX, mouseY);
-  // le logo s'envole pour célébrer l'enregistrement
-  ["brand-logo","brand-text"].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add("bye"); });
-}
-
 function sendRecap(){
-  const txt = recapText(pendingFirst);
-  if(STAND_WHATSAPP){
-    window.open(waLinkFor(STAND_WHATSAPP, txt), "_blank");
-  } else {
-    // Numéro du stand non renseigné : copie le message dans le presse-papiers
-    try{ if(navigator.clipboard) navigator.clipboard.writeText(txt); }catch(e){}
-    toast("Numéro du stand non configuré — message copié. Configurez STAND_WHATSAPP en haut du fichier.");
-  }
+ const t=`Bonjour, je suis ${S.first||''}. J’ai joué à « Ton master en 90 secondes » au stand ESIG (Foire Togo 2000). Mon master conseillé : ${S.m.n} (${S.p[0]}). Je souhaite être recontacté(e).`;
+ if(CFG.wa)window.open('https://wa.me/'+np(CFG.wa)+'?text='+encodeURIComponent(t),'_blank');
+ else{try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}note('Message copié : colle-le dans WhatsApp.')}
 }
-
-function skipLead(){
-  clearTimeout(resetTimer); resetTimer=null;
-  const m1 = MASTERS.find(m=>m.id===current.master1);
-  document.getElementById("consentForm").innerHTML = `
-    <h3>C'est noté, merci d'avoir joué !</h3>
-    <p class="why">Tu repars avec ton orientation : <b>${esc(current.profile)}</b> → <b>Master ${m1.id} ${m1.emoji} — ${esc(m1.name)}</b>.<br>
-    Reviens au stand quand tu veux : l'équipe ESIG sera là pour répondre à tes questions.</p>
-    <div class="actions" style="margin-top:1.5em"><button class="btn btn-skip" onclick="goHome()">Retour à l'accueil</button></div>`;
-}
-
-function goHome(){ show("s-attract"); }
-
-/* Fiche Master imprimable (repart avec le visiteur) */
 function printFiche(){
-  if(!current) return;
-  const m1=MASTERS.find(m=>m.id===current.master1), m2=MASTERS.find(m=>m.id===current.master2);
-  const f=FRICS.find(x=>x.id===current.fric);
-  document.getElementById("print-fiche").innerHTML=`
-    <div class="fiche-head">
-      <img src="logo_esig.jpg" alt="ESIG">
-      <div><h1 style="border:none;padding:0;margin:0">FICHE MASTER</h1>
-      <p style="font-size:13px;color:#555;margin:4px 0 0">ESIG Global Success — Foire Togo 2000 · ${new Date().toLocaleDateString("fr-FR")}</p></div>
-    </div>
-    <div class="fiche-grid">
-      <div>
-        <h2>Ton profil</h2>
-        <p><b>${esc(current.profile)}</b></p>
-        <h2>Master conseillé n°1</h2>
-        <p style="font-size:17px"><b>Master ${m1.id} ${m1.emoji} — ${esc(m1.name)}</b></p>
-        <h2>Second choix</h2>
-        <p>Master ${m2.id} ${m2.emoji} — ${esc(m2.name)}</p>
-      </div>
-      <div>
-        <h2>Pourquoi l'ESIG ?</h2>
-        <ul>
-          <li>Réseau international et partenariats entreprises</li>
-          <li>Insertion professionnelle et accompagnement</li>
-          <li>Témoignages d'anciens étudiants</li>
-          <li>Entrée en Master dès <b>Bac+2</b></li>
-        </ul>
-        <h2>Ton frein : ${f?f.e+" ":""}${esc(f?f.label:"")}</h2>
-        <p style="font-size:13px">${f?esc(f.answer.replace(/<[^>]+>/g,"")):""}</p>
-      </div>
-    </div>
-    <div class="warn"><b>À confirmer par l'ESIG :</b> date de rentrée 14 décembre 2026 (source : TikTok officiel ESIG), frais de scolarité, horaires et modalités d'avantage foire. Rapproche-toi de l'équipe du stand pour finaliser ton inscription.</div>
-    <p class="foot">Document généré par « Ton Master en 90 secondes » — ByteCraft × ESIG Global Success · Foire Togo 2000</p>`;
-  window.print();
+ const f=FR[S.f],a=[S.m2,S.m3].map(x=>'<li>'+x.e+' '+esc(x.n)+'</li>').join('');
+ $('#print-fiche').innerHTML=`<div style="display:flex;align-items:center;gap:14px"><img src="${LOGO}" style="height:70px" alt=""><div><h1 style="margin:0">FICHE MASTER</h1><p>ESIG Global Success · Foire Togo 2000 · ${new Date().toLocaleDateString('fr-FR')}</p></div></div>
+ <h2>Ton profil : ${esc(S.p[0])}</h2><p>${esc(S.p[1])}</p><h2>Master conseillé</h2><p style="font-size:20px"><b>${S.m.e} ${esc(S.m.n)}</b></p><h2>Aussi pour toi</h2><ul>${a}</ul>
+ <h2>Ton frein : ${esc(f[1])}</h2><p>${esc(f[2])}</p>
+ <h2>Pourquoi l’ESIG ?</h2><ul><li>Un réseau international</li><li>Des partenariats avec des entreprises</li><li>Des relations qui comptent pour ton emploi</li><li>Des témoignages d’anciens</li></ul>
+ <p style="border:1px solid #FFD24A;padding:10px;border-radius:8px"><b>À confirmer par l’ESIG :</b> frais, horaires, conditions d’admission, taux d’insertion. Rentrée annoncée le ${RENTREE}.</p><p>${TEL} · www.esig.tg</p>`;
+ window.print();
 }
-function openStand(){ show("s-stand"); renderStandGate(); }
-
-function toast(msg){
-  const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
-  setTimeout(()=>t.classList.remove("show"),3500);
+// ---- Démo automatique : si personne ne joue pendant 60 s, le jeu se joue tout seul pour attirer l'œil
+let dT;
+function armDemo(){clearTimeout(dT);dT=setTimeout(()=>{if($('#hk'))startDemo()},60000)}
+function startDemo(){S={f:null,alt:[],demo:1};document.body.classList.add('demo');show(`<canvas id="gc" role="img" aria-label="Démonstration du jeu"></canvas>`);runGame(1)}
+addEventListener('pointerdown',()=>{clearTimeout(dT);if(S.demo){S.demo=0;document.body.classList.remove('demo');home()}},true);
+function csv(){
+ const c=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
+ const r=[['Date','Prénom','WhatsApp','Email','Diplôme','Master conseillé','Frein','Profil'].map(c).join(';')];
+ db().l.forEach(x=>r.push([x.t,x.n,x.w,x.e,x.d,x.m,x.f,x.p].map(c).join(';')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.download='contacts-esig-foire.csv';a.click();
 }
+function clr(){if(confirm('Effacer toutes les parties et tous les contacts ?')){save({p:0,l:[],fr:{},ms:{},h:{}});adm()}}
 
-/* ================================================================
-   ESPACE STAND (PIN)
-================================================================ */
-let standUnlocked = false;
-function renderStandGate(){
-  standUnlocked=false;
-  document.getElementById("stand-body").innerHTML=`
-    <div class="pinbox">
-      <h3 style="font-size:clamp(18px,3vmin,28px)">Espace Stand ESIG</h3>
-      <p style="color:var(--mut)">Entrez le code PIN pour voir les statistiques et exporter les contacts.</p>
-      <input id="pin-input" type="password" inputmode="numeric" placeholder="••••••" autocomplete="off">
-      <button class="btn btn-main" style="font-size:20px;padding:1.2em 3em" onclick="checkPin()">Ouvrir</button>
-      <div class="err" id="pin-err"></div>
-      <div style="margin-top:2em"><button class="btn btn-ghost" onclick="show('s-attract')">← Retour à l'accueil</button></div>
-    </div>`;
-  document.getElementById("pin-input").addEventListener("keydown",e=>{ if(e.key==="Enter") checkPin(); });
+// ---- Jeu : « La course des portes » (canvas) ----
+// 5 portes « ça ou ça ? » + 1 porte frein (4 voies), puis on casse son frein en tapant vite.
+function bp(f){if(!VO.on||S.demo)return;try{const a=bp.a||(bp.a=new(window.AudioContext||window.webkitAudioContext)()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.12)}catch(e){}}
+function runGame(demo){
+ const cv=$('#gc'),cx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+ const W=Math.round(Math.min(innerWidth-24,920)),H=Math.round(Math.max(340,Math.min(innerHeight-250,560)));
+ cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;cx.scale(dpr,dpr);
+ const FG={q:'Qu’est-ce qui te retient ?',fr:1,o:FR.map(f=>[f[0],f[1]])};
+ const img=new Image();img.src=LOGO;
+ const T=7.2,RD=3.2,gh=Math.min(150,H*.3),py=H-gh*.5,fs=Math.max(14,Math.min(24,W/38)),F='Poppins,system-ui,sans-serif';
+ const st={node:TREE,g:0,t:-2,ln:0,x:W/4,ph:'run',hits:0,sh:0,pt:[],bg:0};let raf;
+ const nl=()=>st.ph==='run'?st.node.o.length:1;
+ const burst=(x,y,n)=>{for(let i=0;i<n;i++)st.pt.push({x,y,vx:(Math.random()-.5)*420,vy:-Math.random()*340,l:.7,c:['#FFD24A','#fff','#C8102E'][i%3]})};
+ const steer=e=>{if(st.ph!=='run')return;const r=cv.getBoundingClientRect();st.ln=Math.max(0,Math.min(nl()-1,Math.floor((e.clientX-r.left)/r.width*nl())))};
+ const hit=()=>{if(st.ph!=='smash')return;st.hits++;st.sh=12;bp(300+st.hits*45);burst(W/2,H*.4,8);
+  if(st.hits>=10){st.ph='won';bp(880);burst(W/2,H*.4,40);setTimeout(()=>{off();fin(S.f)},1000)}};
+ const kd=e=>{if(e.key==='ArrowLeft')st.ln=Math.max(0,st.ln-1);else if(e.key==='ArrowRight')st.ln=Math.min(nl()-1,st.ln+1);else if(e.key===' '){e.preventDefault();hit()}};
+ const off=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd)};
+ cv.onpointerdown=e=>{steer(e);hit()};cv.onpointermove=e=>{if(e.pointerType!=='mouse'||e.buttons)steer(e)};addEventListener('keydown',kd);
+ const pass=()=>{const g=st.node,o=g.o[st.ln];burst(st.x,py,16);
+  if(g.fr){S.f=st.ln;st.ph='smash';st.hits=0;bp(520);cheer('Brise ton frein ! Tape vite sur l’écran !');return}
+  S.alt.push(g.o[1-st.ln][2]);S.c=(S.c==null?Math.floor(Math.random()*CP.length):S.c)+1;cheer(CP[S.c%CP.length]);bp(660);
+  if(typeof o[2]==='number'){S.mi=o[2];st.node=FG;st.ln=1}else st.node=o[2];st.g++;st.t=0;st.dz=0};
+ const upd=dt=>{st.bg=(st.bg+dt*240)%40;st.sh*=.86;st.x+=((st.ph==='run'?W*(st.ln+.5)/nl():W/2)-st.x)*Math.min(1,dt*12);
+  st.pt.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=700*dt;p.l-=dt});st.pt=st.pt.filter(p=>p.l>0);
+  if(demo){if(st.ph==='run'&&!st.dz&&st.t>.9){st.ln=Math.floor(Math.random()*nl());st.dz=1}if(st.ph==='smash'){st.ac=(st.ac||0)+dt;if(st.ac>.2){st.ac=0;hit()}}}
+  if(st.ph==='run'){st.t+=dt;if(st.t>=T)pass()}};
+ const rr=(x,y,w,h,r)=>{cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)};
+ const wrap=(t,mx,lh,x,y)=>{let l='';for(const a of t.split(' ')){const u=l?l+' '+a:a;if(cx.measureText(u).width>mx&&l){cx.fillText(l,x,y);l=a;y+=lh}else l=u}cx.fillText(l,x,y)};
+ const draw=()=>{
+  cx.setTransform(dpr,0,0,dpr,0,0);const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0A1B55');gr.addColorStop(1,'#1B3A9A');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+  const n=nl();cx.strokeStyle='#ffffff30';cx.lineWidth=3;cx.setLineDash([18,22]);cx.lineDashOffset=-st.bg;
+  for(let i=1;i<n;i++){cx.beginPath();cx.moveTo(W*i/n,0);cx.lineTo(W*i/n,H);cx.stroke()}cx.setLineDash([]);
+  cx.translate((Math.random()-.5)*st.sh,(Math.random()-.5)*st.sh);cx.textAlign='center';cx.textBaseline='middle';
+  if(st.ph==='run'){const g=st.node,y0=10+fs*3.5+10+gh/2,sl=st.g?Math.min(1,Math.max(0,st.t)/.35):1,pr=Math.min(1,Math.max(0,st.t-RD)/(T-RD)),cy=y0+pr*(py-y0)-(1-sl)*gh*.5,f2=n>2?fs*.8:fs*.9;cx.globalAlpha=sl;
+   g.o.forEach((o,i)=>{const w=W/n-12,x=W*i/n+6;rr(x,cy-gh/2,w,gh,18);cx.fillStyle=g.fr?['#1B3A9A','#C8102E','#0f7a5a','#7a4cc8'][i]:(i?'#C8102E':'#2a52c9');cx.fill();
+    if(st.ln===i){cx.lineWidth=5;cx.strokeStyle='#FFD24A';cx.stroke()}
+    cx.fillStyle='#fff';cx.font=`${fs*1.7}px sans-serif`;cx.fillText(o[0],x+w/2,cy-gh*.27);
+    cx.font=`700 ${f2}px ${F}`;wrap(o[1],w-16,f2*1.2,x+w/2,cy+gh*.06)});cx.globalAlpha=1}
+  cx.fillStyle='#0A1B55';rr(10,10,W-20,fs*3.5,16);cx.fill();cx.fillStyle='#fff';cx.font=`700 ${fs*1.05}px ${F}`;
+  wrap(st.ph==='run'?st.node.q:'Brise ton frein !',W-60,fs*1.3,W/2,10+fs*1.15);
+  cx.fillStyle='#FFD24A';cx.font=`700 ${fs*.8}px ${F}`;cx.fillText(st.ph==='run'?'Porte '+(st.g+1):'Dernière étape',W/2,10+fs*2.8);
+  if(st.ph!=='run'){const f=FR[S.f],bw=W*.62,bh=H*.34,bx=W/2-bw/2,by=H*.24;
+   if(st.ph==='smash'){rr(bx,by,bw,bh,22);cx.fillStyle='#C8102E';cx.fill();cx.fillStyle='#fff';cx.font=`${fs*2.4}px sans-serif`;cx.fillText(f[0],W/2,by+bh*.33);
+    cx.font=`700 ${fs*1.1}px ${F}`;cx.fillText(f[1],W/2,by+bh*.7);cx.strokeStyle='#ffffffaa';cx.lineWidth=3;
+    for(let i=0;i<st.hits;i++){const a=i*2.4;cx.beginPath();cx.moveTo(W/2,by+bh/2);cx.lineTo(W/2+Math.cos(a)*(bw*.2+i*9),by+bh/2+Math.sin(a)*(bh*.3+i*3));cx.stroke()}
+    cx.fillStyle='#ffffff40';rr(bx,by+bh+14,bw,12,6);cx.fill();cx.fillStyle='#FFD24A';rr(bx,by+bh+14,bw*(1-st.hits/10),12,6);cx.fill();
+    cx.fillStyle='#fff';cx.font=`700 ${fs*1.2}px ${F}`;cx.fillText('Tape vite sur l’écran !',W/2,by+bh+50)}
+   else{cx.font=`${fs*3}px sans-serif`;cx.fillStyle='#fff';cx.fillText('💥',W/2,H*.36);cx.font=`800 ${fs*1.8}px ${F}`;cx.fillStyle='#FFD24A';cx.fillText('Frein brisé !',W/2,H*.52)}}
+  if(st.ph==='run'&&st.t>0){cx.fillStyle='#FFD24A';cx.fillRect(14,10+fs*3.5+3,(W-28)*(1-st.t/T),4)}
+  if(st.ph==='run'&&st.g<2&&st.t<RD){cx.fillStyle='#fff';cx.font=`600 ${fs*.9}px ${F}`;cx.fillText('👀 Lis les choix, puis touche à gauche ou à droite',W/2,py-gh*.62)}
+  const bob=Math.sin(performance.now()/160)*3;cx.save();cx.shadowColor='#FFD24A';cx.shadowBlur=20;cx.beginPath();cx.arc(st.x,py+bob,30,0,7);cx.fillStyle='#fff';cx.fill();cx.restore();
+  cx.save();cx.beginPath();cx.arc(st.x,py+bob,26,0,7);cx.clip();if(img.complete)cx.drawImage(img,st.x-26,py+bob-26,52,52);cx.restore();
+  st.pt.forEach(p=>{cx.globalAlpha=Math.max(0,p.l*1.4);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,7,7)});cx.globalAlpha=1};
+ let pv=performance.now();
+ const loop=t=>{if(!document.body.contains(cv)){off();return}const dt=Math.min(.05,(t-pv)/1000);pv=t;upd(dt);draw();raf=requestAnimationFrame(loop)};
+ raf=requestAnimationFrame(loop);
 }
-function checkPin(){
-  const inp=document.getElementById("pin-input"); if(!inp) return;
-  const v=inp.value.trim();
-  if(v===STAND_PIN){ standUnlocked=true; renderStand(); }
-  else document.getElementById("pin-err").textContent="Code incorrect.";
-}
-
-/* Graphique en barres : parties jouées par heure aujourd'hui */
-function hourChart(){
-  const s=stats();
-  const today=new Date().toISOString().slice(0,10);
-  const dh=(s.dayHours&&s.dayHours[today])||{};
-  const vals=Object.values(dh); const max=Math.max(...vals,1);
-  let html=`<div style="display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:1em">`;
-  for(let h=8;h<=21;h++){
-    const n=dh[h]||0, pct=Math.round(n/max*100);
-    html+=`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
-      <div style="width:100%;height:${Math.max(pct,4)}%;min-height:4px;background:linear-gradient(180deg,var(--acc),var(--acc2));border-radius:4px 4px 0 0;transition:height .8s" title="${h}h — ${n} partie(s)"></div>
-      <span style="font-size:.62em;color:var(--mut);margin-top:3px">${h}h</span></div>`;
-  }
-  return html+`</div>`+(vals.length?"":"<p style='color:var(--mut);margin-top:.5em'>Aucune partie aujourd'hui.</p>");
-}
-
-function renderStand(){
-  const s = stats();
-  const contacts = store.get("contacts", []);
-  const taux = s.parties? Math.round(s.contacts/s.parties*100) : 0;
-  const totalFric = Object.values(s.frictions).reduce((a,b)=>a+b,0);
-
-  // ---- Répartition des freins ----
-  const fricRows = Object.entries(s.frictions).sort((a,b)=>b[1]-a[1]).map(([id,n])=>{
-    const f=FRICS.find(x=>x.id===id); const lbl=f?f.label:id;
-    const pct = totalFric? Math.round(n/totalFric*100):0;
-    return `<div class="bar-row"><div class="lbl">${esc(lbl)}</div><div class="bar"><div style="width:${pct}%"></div></div><div class="val">${n}</div></div>`;
-  }).join("") || `<p style="color:var(--mut)">Aucune donnée pour l'instant.</p>`;
-
-  // ---- Top Masters en barres animées ----
-  const topMasters = Object.entries(s.masters).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const maxM = Math.max(...topMasters.map(x=>x[1]),1);
-  const masterBars = topMasters.map(([id,n])=>{
-    const m=MASTERS.find(x=>x.id==id);
-    return `<div class="affbar"><div class="nm" title="${esc(m?m.name:id)}">M${id} ${m?m.emoji:""} · ${esc(m?m.name:id)}</div>
-      <div class="tr"><div class="fl" style="width:${Math.round(n/maxM*100)}%"></div></div><div class="vl">${n}</div></div>`;
-  }).join("") || `<p style="color:var(--mut)">Aucune donnée</p>`;
-
-  // ---- Entonnoir de conversion ----
-  const funnelHtml = `
-    <div class="funnel">
-      <div class="frow"><div class="fl">Visiteurs ayant joué</div><div class="fb"><div data-w="100"></div></div><div class="fv">${s.parties}</div></div>
-      <div class="frow"><div class="fl">Contacts consentis</div><div class="fb"><div data-w="${s.parties?Math.round(s.contacts/s.parties*100):0}"></div></div><div class="fv">${s.contacts}</div></div>
-      <div class="frow"><div class="fl">Taux de conversion</div><div class="fb"><div data-w="${taux}"></div></div><div class="fv">${taux}%</div></div>
-    </div>`;
-
-  // ---- Tableau des contacts (avec actions) ----
-  const contactRows = contacts.map((c,i)=>{
-    const wa = waLinkFor(normPhone(c.whatsapp),
-      `Bonjour ${c.prenom}, ici l'équipe ESIG (Foire Togo 2000). Suite à ton passage au stand, ton Master conseillé était : ${c.master1}. On se programme un échange ?`);
-    return `<tr>
-      <td>${esc(new Date(c.date).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}</td>
-      <td>${esc(c.prenom)}</td><td>${esc(c.whatsapp)}</td><td>${esc(c.niveau)}</td>
-      <td>${esc(withEmoji(c.master1))}</td><td>${esc(c.fric)}</td>
-      <td class="actions">
-        <a class="icon-btn" href="${wa}" target="_blank" title="Discuter sur WhatsApp">💬</a>
-        <button class="icon-btn del" onclick="deleteContact(${i})" title="Supprimer ce contact">✕</button>
-      </td></tr>`;
-  }).join("");
-
-  document.getElementById("stand-body").innerHTML=`
-    <div class="adm-head">
-      <h2><span class="live-dot"></span>Espace Stand — ESIG Global Success</h2>
-      <div style="display:flex;gap:1em;flex-wrap:wrap">
-        <button class="btn btn-ghost btn-small" onclick="renderStand()">⟳ Actualiser</button>
-        <button class="btn btn-ghost btn-small" onclick="lockStand()">🔒 Verrouiller</button>
-        <button class="btn btn-ghost btn-small" onclick="show('s-attract')">← Accueil</button>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="n" id="st-parties">${s.parties}</div><div class="l">Parties jouées</div></div>
-      <div class="stat"><div class="n" id="st-contacts">${s.contacts}</div><div class="l">Contacts recueillis (avec accord)</div></div>
-      <div class="stat"><div class="n" id="st-taux">${taux}%</div><div class="l">Taux de conversion visiteur → contact</div></div>
-    </div>
-
-    <div class="grid" style="margin-bottom:3vmin">
-      <div class="card"><h3>Entonnoir de conversion</h3>${funnelHtml}</div>
-      <div class="card"><h3>Répartition des freins rencontrés</h3>${fricRows}</div>
-      <div class="card"><h3>Top Masters conseillés</h3>${masterBars}</div>
-      <div class="card"><h3>Activité par heure (aujourd'hui)</h3>${hourChart()}</div>
-    </div>
-
-    <div class="card" style="margin-bottom:3vmin">
-      <h3>Contacts enregistrés (${contacts.length})</h3>
-      <input class="search" id="contact-search" placeholder="🔍 Rechercher un prénom, un numéro, un Master…" oninput="filterContacts()">
-      <div style="overflow-x:auto;margin-top:1em">
-      <table id="contacts-table"><tr><th>Date</th><th>Prénom</th><th>WhatsApp</th><th>Niveau</th><th>Master conseillé</th><th>Frein</th><th>Actions</th></tr>
-      ${contactRows||'<tr><td colspan="7" style="color:var(--mut)">Aucun contact pour l\'instant.</td></tr>'}</table>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:3vmin">
-      <h3>⚙️ Paramètres du stand</h3>
-      <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-        <div><label>Code PIN de l'espace stand</label><input id="cfg-pin" value="${esc(STAND_PIN)}" maxlength="20" autocomplete="off"></div>
-        <div><label>WhatsApp du stand (format international, ex : 22890000000 — vide = désactivé)</label><input id="cfg-wa" value="${esc(STAND_WHATSAPP)}" maxlength="20" inputmode="tel" autocomplete="off" placeholder="228XXXXXXXX"></div>
-        <div><label>Réinitialisation écran résultat (secondes)</label><input id="cfg-reset" type="number" min="5" max="120" value="${Math.round(RESET_DELAY/1000)}"></div>
-        <div><label>Objectif de contacts par jour</label><input id="cfg-obj" type="number" min="1" max="500" value="${OBJ_TARGET}"></div>
-      </div>
-      <div class="actions" style="display:flex;gap:1em;justify-content:flex-start">
-        <button class="btn btn-submit btn-small" onclick="saveConfig()">💾 Enregistrer les paramètres</button>
-        <span class="src" id="cfg-msg"></span>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:2vmin;flex-wrap:wrap">
-      <button class="btn btn-main btn-small" style="font-size:clamp(14px,2vmin,20px)" onclick="exportCSV()">⬇ Exporter en Excel (.csv)</button>
-      <button class="btn btn-submit btn-small" style="font-size:clamp(14px,2vmin,20px)" onclick="copyNumbers()">📋 Copier les numéros WhatsApp</button>
-      <button class="btn btn-submit btn-small" style="font-size:clamp(14px,2vmin,20px)" onclick="waBroadcast()">📱 Message WhatsApp type</button>
-      <button class="btn btn-skip btn-small" onclick="resetAll()">🗑 Réinitialiser</button>
-    </div>
-    <p class="src" style="margin-top:2em">Astuce : exportez le CSV deux fois par jour (14 h 00 et 18 h 30) pour ne rien perdre. Cliquez 💬 pour ouvrir une discussion WhatsApp directe avec un contact.</p>`;
-
-  // anime les barres de l'entonnoir après affichage
-  requestAnimationFrame(()=>setTimeout(()=>{
-    document.querySelectorAll("#stand-body .funnel .fb>div").forEach(d=>{
-      d.style.width=d.dataset.w+"%";
-    });
-  },150));
-
-  // compteurs animés
-  const sp=document.getElementById("st-parties"), sc=document.getElementById("st-contacts"), st=document.getElementById("st-taux");
-  if(sp) animateCount(sp, s.parties);
-  if(sc) animateCount(sc, s.contacts);
-  if(st) animateCount(st, taux, "%");
-}
-
-/* Normalise un numéro WhatsApp togolais (8 chiffres → +228…) */
-function normPhone(n){
-  let d=String(n||"").replace(/\D/g,"");
-  if(d.startsWith("00228")) d=d.slice(2);
-  if(d.length===8) d="228"+d;
-  return d;
-}
-
-function deleteContact(i){
-  const list=store.get("contacts",[]);
-  const c=list[i]; if(!c) return;
-  if(!confirm(`Supprimer le contact de ${c.prenom} (${c.whatsapp}) ?`)) return;
-  list.splice(i,1); store.set("contacts",list);
-  const s=stats(); s.contacts=list.length; store.set("stats",s);
-  toast("Contact supprimé"); renderStand();
-}
-
-function filterContacts(){
-  const q=(document.getElementById("contact-search")?.value||"").toLowerCase();
-  document.querySelectorAll("#contacts-table tr").forEach((tr,idx)=>{
-    if(idx===0){tr.style.display="";return;} // en-tête
-    tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none";
-  });
-}
-
-function copyNumbers(){
-  const contacts=store.get("contacts",[]);
-  if(!contacts.length){ toast("Aucun contact à copier."); return; }
-  const txt=contacts.map(c=>normPhone(c.whatsapp)).join("\n");
-  try{ navigator.clipboard.writeText(txt); }catch(e){}
-  toast(`${contacts.length} numéro(s) copié(s) — collez dans WhatsApp`);
-}
-
-function lockStand(){ standUnlocked=false; renderStandGate(); }
-
-function saveConfig(){
-  const pin  = document.getElementById("cfg-pin").value.trim();
-  const wa   = document.getElementById("cfg-wa").value.trim().replace(/\D/g,"");
-  const reset= parseInt(document.getElementById("cfg-reset").value,10);
-  const msg  = document.getElementById("cfg-msg");
-  if(!pin){ msg.textContent="Le PIN ne peut pas être vide."; msg.style.color="var(--bad)"; return; }
-  STAND_PIN = pin;
-  STAND_WHATSAPP = wa;
-  RESET_DELAY = (isNaN(reset)?12:Math.min(120,Math.max(5,reset)))*1000;
-  const obj = parseInt(document.getElementById("cfg-obj").value,10);
-  OBJ_TARGET = isNaN(obj)?20:Math.min(500,Math.max(1,obj));
-  store.set("config",{PIN:STAND_PIN, WA:STAND_WHATSAPP, RESET:RESET_DELAY/1000, OBJ:OBJ_TARGET});
-  msg.textContent="✓ Paramètres enregistrés — effectifs immédiatement.";
-  msg.style.color="var(--ok)";
-  toast("Paramètres enregistrés");
-}
-
-function exportCSV(){
-  const contacts = store.get("contacts", []);
-  const head = ["Date","Prenom","WhatsApp","Email","Niveau","Profil","Master 1","Master 2","Frein"];
-  const rows = contacts.map(c=>[c.date,c.prenom,c.whatsapp,c.email,c.niveau,c.profil,c.master1,c.master2,c.fric]);
-  const csv = [head,...rows].map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");
-  const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download=`contacts_esig_${new Date().toISOString().slice(0,10)}.csv`;
-  a.click(); URL.revokeObjectURL(a.href);
-  toast(`${contacts.length} contact(s) exporté(s)`);
-}
-
-function waBroadcast(){
-  const contacts = store.get("contacts", []);
-  if(!contacts.length){ toast("Aucun contact à envoyer."); return; }
-  const first = contacts[0];
-  const txt = `Bonjour ${first.prenom}, suite à ton passage au stand ESIG à la Foire Togo 2000, `+
-              `voici le lien/la fiche pour ton Master conseillé : ${first.master1}. `+
-              `Réponds à ce message pour planifier ton inscription (avantage spécial foire).`;
-  if(STAND_WHATSAPP){ window.open(waLinkFor(STAND_WHATSAPP, txt), "_blank"); }
-  else {
-    try{ if(navigator.clipboard) navigator.clipboard.writeText(txt); }catch(e){}
-    toast("Numéro du stand non configuré — message type copié. Contactez chaque visiteur via son WhatsApp.");
-  }
-}
-
-function resetAll(){
-  if(confirm("Effacer toutes les statistiques et tous les contacts collectés ?")){
-    localStorage.removeItem("esig_stats"); localStorage.removeItem("esig_contacts");
-    toast("Données réinitialisées"); renderStand();
-  }
-}
-
-/* ================================================================
-   PERSONNAGES — générateur SVG + avatars ambiants
-================================================================ */
-const PALETTE = {
-  skins:["#f4cfa5","#e8b48c","#c98d5e","#8a5a33"],
-  shirts:["#2f6bff","#ffb020","#22c55e","#ef4444","#a855f7","#14b8a6","#f97316"],
-  pants:["#2b3350","#3b4763","#4a2b3a","#1f2937"],
-  hairs:["#1c2333","#3a2a1c","#0f0f0f","#6b4423","#c9a227","#7a4a2b"]
-};
-const HAIR_STYLES=["short","afro","cap","wrap","bob"];
-const INNER_ANIMS=["float","hop","spin","sway"];
-
-function charSVG(o){
-  const hair={
-    short:`<path d="M30 42 Q30 24 50 24 Q70 24 70 42 Q62 31 50 31 Q38 31 30 42Z" fill="${o.hair}"/>`,
-    afro:`<circle cx="50" cy="31" r="17" fill="${o.hair}"/>`,
-    cap:`<path d="M29 40 Q30 23 50 23 Q70 23 71 40 L71 36 Q50 28 29 36Z" fill="${o.hair}"/><rect x="60" y="34" width="28" height="9" rx="4.5" fill="${o.hair}"/>`,
-    wrap:`<path d="M27 46 Q24 18 50 18 Q76 18 73 46 L74 62 Q72 69 65 67 L65 45 Q50 36 35 45 L35 67 Q28 69 26 62Z" fill="${o.hair}"/>`,
-    bob:`<path d="M29 40 Q27 21 50 21 Q73 21 71 40 L73 60 Q71 68 64 66 L64 42 Q50 33 36 42 L36 66 Q29 68 27 60Z" fill="${o.hair}"/>`
-  }[o.hairStyle]||"";
-  const glasses=o.glasses?`<g stroke="#20263c" stroke-width="2.4" fill="rgba(255,255,255,.15)"><circle cx="42" cy="49" r="7"/><circle cx="58" cy="49" r="7"/><path d="M49 49h2M35 48l-7-3M65 48l7-3"/></g>`:"";
-  const wave=o.wave?`<g class="armW"><rect x="64" y="44" width="11" height="30" rx="5.5" fill="${o.skin}" transform="rotate(-35 69 46)"/></g>`:"";
-  const armL=`<rect x="24" y="58" width="12" height="30" rx="6" fill="${o.shirt}" transform="rotate(14 30 60)"/>`;
-  const armR=`<rect x="64" y="58" width="12" height="30" rx="6" fill="${o.shirt}" transform="rotate(-14 70 60)"/>`;
-  return `<svg viewBox="0 0 100 130">
-    <ellipse cx="50" cy="126" rx="30" ry="6" fill="rgba(0,0,0,.3)"/>
-    <rect x="38" y="90" width="10" height="32" rx="5" fill="${o.pants}"/>
-    <rect x="52" y="90" width="10" height="32" rx="5" fill="${o.pants}"/>
-    <ellipse cx="40" cy="124" rx="9" ry="5" fill="#141a2e"/><ellipse cx="60" cy="124" rx="9" ry="5" fill="#141a2e"/>
-    <rect x="30" y="54" width="40" height="44" rx="17" fill="${o.shirt}"/>
-    <path d="M43 56 l7 7 7-7" stroke="rgba(255,255,255,.85)" stroke-width="4" fill="none" stroke-linecap="round"/>
-    ${armL}${armR}${wave}
-    <circle cx="50" cy="33" r="22" fill="${o.skin}"/>
-    ${hair}
-    <g class="eyes"><circle cx="42" cy="35" r="3.4" fill="#1c2333"/><circle cx="58" cy="35" r="3.4" fill="#1c2333"/><circle cx="43.2" cy="33.8" r="1.1" fill="#fff"/><circle cx="59.2" cy="33.8" r="1.1" fill="#fff"/></g>
-    <path d="M41 46 Q50 53 59 46" stroke="#7a4a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
-    ${glasses}
-  </svg>`;
-}
-let charSeed = 0;
-const pick = a => a[Math.floor(Math.random()*a.length)];
-function randChar(){
-  return { id:++charSeed,
-    skin:pick(PALETTE.skins), shirt:pick(PALETTE.shirts), pants:pick(PALETTE.pants),
-    hair:pick(PALETTE.hairs), hairStyle:pick(HAIR_STYLES),
-    glasses:Math.random()<.3, wave:Math.random()<.35 };
-}
-
-/* Personnages ambiants sur l'écran d'accueil */
-function spawnAmbient(){
-  const layer=document.getElementById("chara-layer");
-  layer.innerHTML="";
-  const N = matchMedia("(max-width:900px)").matches ? 3 : 6;
-  for(let i=0;i<N;i++){
-    const c=randChar(), el=document.createElement("div");
-    el.className="chara";
-    const size=55+Math.random()*65;
-    el.style.width=size+"px";
-    if(Math.random()<.5){
-      // marcheur : traverse l'écran en boucle
-      el.classList.add("mv");
-      if(Math.random()<.5) el.classList.add("rev");
-      el.style.setProperty("--wd",(16+Math.random()*16)+"s");
-      el.style.bottom=(2+Math.random()*14)+"vh";
-      el.style.animationDelay=(-Math.random()*20)+"s";
-      el.classList.add("in-sway");
-      el.innerHTML=`<span class="in" style="--bd:.9s;--ad:${-Math.random()}s">${charSVG(c)}</span>`;
-      layer.appendChild(el); continue;
-    }else{
-      // statique : flotte / saute / pivote / se balance à un point fixe
-      const anim=pick(INNER_ANIMS);
-      el.classList.add("in-"+anim);
-      el.style.left=(4+Math.random()*88)+"vw";
-      el.style.bottom=(4+Math.random()*26)+"vh";
-      el.style.setProperty("--bd",(2.4+Math.random()*3.5)+"s");
-      el.style.setProperty("--ad",(-Math.random()*4)+"s");
-    }
-    el.innerHTML=`<span class="in">${charSVG(c)}</span>`;
-    layer.appendChild(el);
-  }
-}
-
-/* Personnage qui surgit là où le visiteur a cliqué */
-function spawnReact(x,y){
-  const el=document.createElement("div");
-  el.className="react";
-  el.style.left=x+"px"; el.style.top=y+"px";
-  el.innerHTML=charSVG(randChar());
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),1600);
-}
-
-/* Particules ambiantes infinies (poussière lumineuse) */
-(function ambientParticles(){
-  const cv=document.getElementById("fx"), cx=cv.getContext("2d");
-  let W,H,ps=[];
-  const COLORS=["#ffb020","#2f6bff","#7db0ff","#a855f7","#22c55e","#ffffff"];
-  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
-  addEventListener("resize",rs); rs();
-  const N=matchMedia("(max-width:700px)").matches?22:42;
-  for(let i=0;i<N;i++) ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-    r:1+Math.random()*2.6,s:.15+Math.random()*.45,ph:Math.random()*6.28,
-    c:COLORS[i%COLORS.length],a:.15+Math.random()*.3});
-  (function loop(t){
-    cx.clearRect(0,0,W,H);
-    for(const p of ps){
-      p.y-=p.s; p.ph+=.008; p.x+=Math.sin(p.ph)*.25;
-      if(p.y<-6){p.y=H+6;p.x=Math.random()*W;}
-      if(p.x<-6)p.x=W+6; if(p.x>W+6)p.x=-6;
-      cx.globalAlpha=p.a*(0.6+0.4*Math.sin(p.ph*2));
-      cx.fillStyle=p.c;
-      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill();
-    }
-    cx.globalAlpha=1;
-    requestAnimationFrame(loop);
-  })(0);
-})();
-
-/* Ne pas quitter l'écran résultat tout seul si le visiteur interagit */
-document.getElementById("s-result").addEventListener("pointerdown",()=>{
-  if(resetTimer){ clearTimeout(resetTimer); resetTimer=null; }
-},{passive:true});
-
-/* Brillance suivant la souris sur les cartes + aimantation des boutons */
-let mouseX=innerWidth/2, mouseY=innerHeight/2;
-document.addEventListener("mousemove",e=>{
-  mouseX=e.clientX; mouseY=e.clientY;
-  const card=e.target.closest(".card,.form");
-  if(card){const r=card.getBoundingClientRect();
-    card.style.setProperty("--mx",(e.clientX-r.left)+"px");
-    card.style.setProperty("--my",(e.clientY-r.top)+"px");}
-});
-document.addEventListener("mouseover",e=>{
-  const b=e.target.closest(".btn,.choice,.opt"); if(!b || b._mag) return;
-  b._mag=true;
-  const move=ev=>{
-    const r=b.getBoundingClientRect();
-    const dx=ev.clientX-(r.left+r.width/2), dy=ev.clientY-(r.top+r.height/2);
-    const m=b.classList.contains("btn")?5:4;
-    b.style.transform=`translate(${Math.max(-m,Math.min(m,dx*.12))}px,${Math.max(-m,Math.min(m,dy*.18))}px)`;
-  };
-  const leave=()=>{b.style.transform="";b._mag=false;b.removeEventListener("mousemove",move);b.removeEventListener("mouseleave",leave);};
-  b.addEventListener("mousemove",move); b.addEventListener("mouseleave",leave);
-});
-
-const cvs = document.getElementById("confetti");
-const ctx = cvs.getContext("2d");
-let parts = [], rafId = null;
-const COLORS = ["#ffb020","#2f6bff","#22c55e","#ef4444","#a855f7","#ffffff"];
-
-function sizeCanvas(){ cvs.width=innerWidth; cvs.height=innerHeight; }
-addEventListener("resize", sizeCanvas); sizeCanvas();
-
-function confettiBurst(power=1){
-  const n = Math.floor(90*power);
-  for(let i=0;i<n;i++){
-    parts.push({
-      x: innerWidth/2 + (Math.random()-0.5)*innerWidth*0.4,
-      y: innerHeight*0.35,
-      vx:(Math.random()-0.5)*14*power,
-      vy:-(Math.random()*11+4)*power,
-      w:5+Math.random()*7, h:8+Math.random()*10,
-      c:COLORS[Math.floor(Math.random()*COLORS.length)],
-      rot:Math.random()*Math.PI, vr:(Math.random()-0.5)*0.3,
-      shape:Math.random()<0.3?"circ":"rect",
-      life:1
-    });
-  }
-  if(!rafId) tick();
-}
-function tick(){
-  ctx.clearRect(0,0,cvs.width,cvs.height);
-  parts = parts.filter(p=>p.life>0 && p.y<innerHeight+40);
-  for(const p of parts){
-    p.vy+=0.32; p.vx*=0.99; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life-=0.006;
-    ctx.save(); ctx.globalAlpha=Math.max(p.life,0); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-    ctx.fillStyle=p.c;
-    if(p.shape==="circ"){ ctx.beginPath(); ctx.arc(0,0,p.w/2,0,7); ctx.fill(); }
-    else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
-    ctx.restore();
-  }
-  if(parts.length){ rafId=requestAnimationFrame(tick); } else { rafId=null; ctx.clearRect(0,0,cvs.width,cvs.height); }
-}
-
-/* Compteurs animés pour l'espace stand */
-function animateCount(el, target, suffix=""){
-  const dur=900, t0=performance.now();
-  (function step(t){
-    const p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3);
-    el.textContent=Math.round(target*e)+suffix;
-    if(p<1) requestAnimationFrame(step);
-  })(t0);
-}
-
-/* Révélation mot à mot du titre d'accueil */
-(function splitTitle(){
-  const t = document.querySelector(".title");
-  if(!t) return;
-  let idx = 0;
-  const wrap = (node)=>{
-    [...node.childNodes].forEach(ch=>{
-      if(ch.nodeType===3){
-        const frag=document.createDocumentFragment();
-        ch.textContent.split(/(\s+)/).forEach(part=>{
-          if(!part.trim()){ frag.appendChild(document.createTextNode(part)); return; }
-          const s=document.createElement("span");
-          s.className="w"; s.textContent=part;
-          s.style.animationDelay=(idx++*0.09)+"s";
-          frag.appendChild(s);
-        });
-        node.replaceChild(frag, ch);
-      } else if(ch.nodeType===1 && ch.tagName!=="BR" && ch.tagName!=="EM"){
-        wrap(ch);
-      }
-    });
-  };
-  wrap(t);
-})();
-
-/* Tilt 3D subtil sur les cartes (souris uniquement) */
-(function initTilt(){
-  if(!matchMedia("(pointer:fine)").matches) return;
-  document.querySelectorAll(".card, .form").forEach(card=>{
-    card.addEventListener("mousemove", e=>{
-      const r=card.getBoundingClientRect();
-      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      card.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;
-    });
-    card.addEventListener("mouseleave", ()=>{ card.style.transform=""; });
-  });
-})();
-
-/* ================================================================
-   BOUTON « JE JOUE » — appui long pour démarrer (~1,4 s)
-================================================================ */
-(function initHoldButton(){
-  const btn=document.getElementById("btn-play");
-  const label=btn.querySelector(".hold-label");
-  const fill=btn.querySelector(".hold-fill");
-  const HOLD_MS=1400;
-  let raf=null, t0=0;
-
-  function paint(p){
-    fill.style.width=(p*100)+"%";
-    label.textContent = p<1 ? `MAINTIENS… ${Math.ceil((1-p)*HOLD_MS/1000)}` : "C'EST PARTI !";
-  }
-  function tick(t){
-    const p=Math.min(1,(t-t0)/HOLD_MS);
-    paint(p);
-    if(p>=1){ release(); startGame(); return; }
-    raf=requestAnimationFrame(tick);
-  }
-  function press(e){
-    if(raf) return;
-    try{ btn.setPointerCapture(e.pointerId); }catch(_){}
-    t0=performance.now();
-    btn.classList.add("holding");
-    raf=requestAnimationFrame(tick);
-  }
-  function release(){
-    if(raf){ cancelAnimationFrame(raf); raf=null; }
-    btn.classList.remove("holding");
-    fill.style.width="0%";
-    label.textContent="JE JOUE";
-  }
-
-  btn.addEventListener("pointerdown",press);
-  btn.addEventListener("pointerup",release);
-  btn.addEventListener("pointercancel",release);
-  btn.addEventListener("contextmenu",e=>e.preventDefault());
-  // clavier : Entrée/Espace = appui long aussi
-  btn.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&!raf) press({pointerId:0}); });
-  btn.addEventListener("keyup",e=>{ if(e.key==="Enter"||e.key===" ") release(); });
-})();
-
-/* Personnages ambiants dès le chargement (écran d'accueil) */
-spawnAmbient();
-refreshAttractInfo();
-armDemo();
-</script>
-</body>
-</html>
+// ---- Voix d'accroche (synthèse vocale du navigateur) ----
+// Le navigateur exige un premier toucher sur la page avant de parler : le bouton « Voix » sert à ça.
+const MSG=['Hé ! Toi qui passes ! Tu veux savoir quel master est fait pour toi ? Viens jouer, ça ne prend que quatre-vingt-dix secondes !',
+ 'Dans trois ans, tu seras où ? Viens voir et découvre ton master à l’ESIG Global Success !',
+ 'Viens voir ! Quelques portes à passer, une carte personnalisée, et tu repars avec ton master.',
+ 'Tu hésites à faire un master ? Viens jouer, découvre ton profil et pose tes questions à l’équipe !',
+ 'Rentrée le quatorze décembre deux mille vingt-six. Les inscriptions sont ouvertes. Viens jouer !'];
+const VO={on:true,ok:false,k:0},TTS='speechSynthesis' in window;
+const vl=()=>!TTS?'🔇 Voix indisponible':!VO.on?'🔇 Voix coupée':VO.ok?'🔊 Voix activée':'🔊 Touche pour activer la voix';
+function say(t){if(!TTS||!VO.on||!VO.ok||S.demo)return;const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';
+ const v=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang));if(v)u.voice=v;u.rate=.95;u.pitch=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}
+// Compliment à chaque choix : bulle à l'écran + voix (si la voix est activée)
+function cheer(t,x,q,m){if(!q){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}
+ e.textContent='👏 '+t;e.style.animation='none';e.offsetHeight;e.style.animation='';clearTimeout(cheer.t);cheer.t=setTimeout(()=>e.remove(),3200)}if(!m)say(t+(x||''))}
+function vox(){if(!TTS)return;if(!VO.ok){VO.ok=true;VO.on=true;say(MSG[VO.k++%MSG.length])}else{VO.on=!VO.on;if(!VO.on)speechSynthesis.cancel()}$('#vx').textContent=vl()}
+setInterval(()=>{if(TTS&&VO.on&&VO.ok&&document.querySelector('#hk')&&!speechSynthesis.speaking)say(MSG[VO.k++%MSG.length])},16000);
+setInterval(()=>{if(!$('#pn')&&!$('#fn')&&!document.querySelector('table')&&!document.querySelector('#hk')&&Date.now()-last>60000)home();
+ if($('#fn')&&Date.now()-last>120000)home()},5000);
+['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>last=Date.now()));
+home();
+</script></body></html>
